@@ -154,6 +154,8 @@ h1 span:nth-child(3){animation-delay:.18s;color:var(--accent)}
 .chip{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:3px 7px;color:var(--ink-2)}
 .chip.dash{border-style:dashed;color:var(--accent);border-color:var(--accent-2)}
 .flag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--flag-wash);color:var(--flag);padding:3px 7px}
+.eq{color:var(--accent);font-size:.72em;line-height:0;vertical-align:super;padding-left:1px}
+.foot-note{font-size:13.5px;color:var(--ink-3);margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-2);max-width:60ch}
 
 /* ---------- work ---------- */
 .work{display:flex;flex-direction:column}
@@ -350,7 +352,7 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
           <div class="tag">ASP-DAC'26</div>
           <div>
             <h3>H²NoC: A Hybrid NoC Architecture for FPGAs with Hardened Interconnects</h3>
-            <p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park</p>
+            <p class="by"><em>Jinhyeong Park</em><sup class="eq">†</sup>, Younggil Jeong<sup class="eq">†</sup>, Jeongwoo Park</p>
             <div class="sub"><span class="chip">Oral</span><span class="chip">Jan 2026</span></div>
           </div>
         </article>
@@ -359,8 +361,8 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
           <div class="tag">KCS'25</div>
           <div>
             <h3>Korean Conference on Semiconductors 2025</h3>
-            <p class="by"><em>Jinhyeong Park</em>, et&nbsp;al.</p>
-            <div class="sub"><span class="chip">Feb 2025</span><span class="flag">Confirm title &amp; authors</span></div>
+            <p class="by"><em>Jinhyeong Park</em><sup class="eq">†</sup>, et&nbsp;al.</p>
+            <div class="sub"><span class="chip">Oral</span><span class="chip">Feb 2025</span><span class="flag">Confirm title &amp; co-author</span></div>
           </div>
         </article>
 
@@ -368,12 +370,13 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
           <div class="tag">ISOCC'24</div>
           <div>
             <h3>MHC: A Multi-flit HBM Crossbar</h3>
-            <p class="by"><em>Jin-Hyeong Park</em>, et&nbsp;al.</p>
-            <div class="sub"><span class="chip">Oral · Sapporo</span><span class="chip">Aug 2024</span><span class="flag">Confirm full title</span></div>
+            <p class="by"><em>Jin-Hyeong Park</em><sup class="eq">†</sup>, et&nbsp;al.</p>
+            <div class="sub"><span class="chip">Oral · Sapporo</span><span class="chip">Aug 2024</span><span class="flag">Confirm full title &amp; co-authors</span></div>
           </div>
         </article>
 
       </div>
+      <p class="foot-note"><sup class="eq">†</sup> Equal contribution. Three authors contributed equally on ISOCC'24, two on KCS'25 and ASP-DAC'26.</p>
     </div>
   </section>
 
