@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jinhyeong Park — computer architecture for privacy-preserving machine learning. Integrated M.S.-Ph.D. student, Intelligent Digital Systems Lab, Sungkyunkwan University.">
+<meta name="author" content="Jinhyeong Park">
+<meta name="theme-color" content="#0A1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A1120'/%3E%3Crect x='5' y='6' width='13' height='20' fill='none' stroke='%23E29257' stroke-width='2'/%3E%3Crect x='21' y='6' width='6' height='9' fill='none' stroke='%23415068' stroke-width='2'/%3E%3Crect x='21' y='18' width='6' height='8' fill='none' stroke='%23415068' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://three-black-beans.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jinhyeong Park">
+<meta property="og:url" content="https://three-black-beans.github.io/">
+<meta property="og:description" content="Computer architecture for privacy-preserving machine learning.">
+<title>Jinhyeong Park</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+/* dark-first: :root carries dark, light is the override */
+:root{
+  --ground:#0A1120; --ground-2:#0D1626; --surface:#111C2F;
+  --ink:#E9EDF4; --ink-2:#9CAABF; --ink-3:#68778F;
+  --rule:#1E2B41; --rule-2:#16202F;
+  --accent:#E29257; --accent-2:#B87342; --accent-wash:#1F1A17; --accent-glow:#E2925733;
+  --flag:#C9A961; --flag-wash:#221E14;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --ground:#EDF0F5; --ground-2:#F6F8FA; --surface:#FFFFFF;
+    --ink:#101827; --ink-2:#4C5A6E; --ink-3:#78879C;
+    --rule:#D3DAE4; --rule-2:#E5EAF0;
+    --accent:#9E4E1D; --accent-2:#C07540; --accent-wash:#F6ECE3; --accent-glow:#9E4E1D22;
+    --flag:#7A6118; --flag-wash:#F4EEDC;
+  }
+}
+:root[data-theme="light"]{
+  --ground:#EDF0F5; --ground-2:#F6F8FA; --surface:#FFFFFF;
+  --ink:#101827; --ink-2:#4C5A6E; --ink-3:#78879C;
+  --rule:#D3DAE4; --rule-2:#E5EAF0;
+  --accent:#9E4E1D; --accent-2:#C07540; --accent-wash:#F6ECE3; --accent-glow:#9E4E1D22;
+  --flag:#7A6118; --flag-wash:#F4EEDC;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:16.5px;line-height:1.64;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+p{margin:0;max-width:66ch}
+.muted{color:var(--ink-2)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ground) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:1120px;margin:0 auto;padding:0 34px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:baseline;gap:9px}
+.brand i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--ink-3);font-weight:400}
+.bar-right{display:flex;align-items:center;gap:20px}
+.nav{display:flex;gap:20px}
+.nav a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tgl{background:none;border:1px solid var(--rule);color:var(--ink-3);width:30px;height:30px;cursor:pointer;display:grid;place-items:center;padding:0;transition:color .18s,border-color .18s}
+.tgl:hover{color:var(--accent);border-color:var(--accent-2)}
+.tgl svg{width:14px;height:14px;display:block}
+.tgl .sun{display:none}
+:root[data-theme="light"] .tgl .sun{display:block}
+:root[data-theme="light"] .tgl .moon{display:none}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .tgl .sun{display:block}
+  :root:not([data-theme="dark"]) .tgl .moon{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:1px solid var(--rule);background:var(--ground-2);overflow:hidden}
+.hero-in{max-width:1120px;margin:0 auto;padding:70px 34px 56px;display:flex;flex-direction:column;gap:34px}
+.hero-top{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
+h1{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(38px,6vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1 span{display:block;opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards}
+h1 span:nth-child(2){animation-delay:.09s}
+h1 span:nth-child(3){animation-delay:.18s;color:var(--accent)}
+@keyframes rise{to{opacity:1;transform:none}}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-top:20px;opacity:0;animation:rise .7s .34s cubic-bezier(.2,.7,.3,1) forwards}
+.hero-right{display:flex;flex-direction:column;gap:5px;padding-bottom:6px;opacity:0;animation:rise .7s .26s cubic-bezier(.2,.7,.3,1) forwards}
+.hero-right div{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.hero-right strong{color:var(--ink);font-weight:600}
+.hero-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:14px}
+.hero-links a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.07em;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px;transition:color .18s,border-color .18s}
+.hero-links a:hover,.hero-links a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+.lede{font-size:19.5px;line-height:1.58;max-width:60ch;text-wrap:pretty;opacity:0;animation:rise .7s .42s cubic-bezier(.2,.7,.3,1) forwards}
+.lede b{font-weight:600;color:var(--ink);box-shadow:inset 0 -.45em 0 var(--accent-glow)}
+
+/* ---------- sections ---------- */
+.sheet{max-width:1120px;margin:0 auto;padding:0 34px}
+.sec{display:grid;grid-template-columns:212px 1fr;gap:56px;padding:58px 0;border-bottom:1px solid var(--rule)}
+.sec:last-of-type{border-bottom:0}
+.sec-h{position:sticky;top:96px;align-self:start}
+.sec-h h2{font-family:Archivo,sans-serif;font-weight:700;font-size:25px;line-height:1.1;letter-spacing:-.022em;margin:0;text-wrap:balance}
+.sec-h .rule{width:34px;height:2px;background:var(--accent);margin-top:14px;transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.sec.seen .sec-h .rule{transform:scaleX(1)}
+.sec-h p{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-3);margin:12px 0 0;line-height:1.6}
+.sec-b{min-width:0;display:flex;flex-direction:column;gap:22px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.3,1)}
+.sec.seen .sec-b{opacity:1;transform:none}
+
+/* ---------- floorplan ---------- */
+.die{background:var(--surface);border:1px solid var(--rule);padding:20px 20px 14px;display:flex;flex-direction:column;gap:12px}
+.die svg{width:100%;height:auto;display:block;overflow:visible}
+.die-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.die-cap{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.clear{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--accent-2);color:var(--accent);padding:4px 9px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.clear.show{opacity:1;pointer-events:auto}
+.clear:hover{background:var(--accent-wash)}
+
+.blk-g{cursor:pointer}
+.blk{fill:var(--surface);stroke:var(--rule);stroke-width:1;transition:stroke .2s,fill .2s}
+.blk-g.act .blk{stroke:var(--accent);fill:var(--accent-wash)}
+.blk-g:hover .blk,.blk-g:focus-visible .blk{stroke:var(--accent)}
+.blk-g.sel .blk{stroke:var(--accent);stroke-width:2;fill:var(--accent-wash)}
+.lbl{font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.09em;fill:var(--ink-2);transition:fill .2s}
+.blk-g.act .lbl,.blk-g:hover .lbl,.blk-g.sel .lbl{fill:var(--accent)}
+.yr{font-family:"IBM Plex Mono",monospace;font-size:7px;letter-spacing:.06em;fill:var(--ink-3)}
+.pad{fill:var(--rule)}
+.die-edge{fill:none;stroke:var(--ink-3);stroke-width:1}
+.route{fill:none;stroke:var(--rule);stroke-width:1}
+.flit{fill:var(--accent)}
+.blk-g,.die-edge,.route{opacity:0}
+.die.lit .blk-g,.die.lit .die-edge,.die.lit .route{opacity:1;transition:opacity .5s}
+.die.lit .blk-g:nth-of-type(2){transition-delay:.06s}
+.die.lit .blk-g:nth-of-type(3){transition-delay:.12s}
+.die.lit .blk-g:nth-of-type(4){transition-delay:.18s}
+.die.lit .blk-g:nth-of-type(5){transition-delay:.24s}
+.pulse{fill:none;stroke:var(--accent);stroke-width:1;opacity:0}
+.die.lit .pulse{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:0}50%{opacity:.4}}
+
+/* ---------- filterable items ---------- */
+.f{transition:opacity .35s,filter .35s}
+.f.off{opacity:.2;filter:saturate(.3)}
+
+/* ---------- publications ---------- */
+.pubs{display:flex;flex-direction:column}
+.pub{display:grid;grid-template-columns:118px 1fr;gap:22px;padding:15px 0;border-top:1px solid var(--rule-2)}
+.pub:first-child{border-top:0;padding-top:0}
+.tag{font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--accent);padding-top:2px;font-variant-numeric:tabular-nums}
+.tag.dim{color:var(--ink-3)}
+.pub h3{font-size:17px;font-weight:600;line-height:1.42;margin:0 0 5px;text-wrap:pretty}
+.by{font-size:14px;color:var(--ink-2)}
+.by em{font-style:normal;color:var(--ink);font-weight:600;border-bottom:1px solid var(--accent-2);padding-bottom:1px}
+.sub{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:7px}
+.chip{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:3px 7px;color:var(--ink-2)}
+.chip.dash{border-style:dashed;color:var(--accent);border-color:var(--accent-2)}
+.flag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--flag-wash);color:var(--flag);padding:3px 7px}
+
+/* ---------- work ---------- */
+.work{display:flex;flex-direction:column}
+.job{padding:20px 0;border-top:1px solid var(--rule-2);display:flex;flex-direction:column;gap:8px}
+.job:first-child{border-top:0;padding-top:0}
+.job-h{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
+.job-h h3{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;letter-spacing:-.008em;margin:0}
+.job-h span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.job p{font-size:15.5px;color:var(--ink-2);max-width:64ch}
+.stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px}
+.stack span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-3)}
+
+/* ---------- news ---------- */
+.news{display:flex;flex-direction:column}
+.new{display:grid;grid-template-columns:96px 1fr;gap:22px;padding:13px 0;border-top:1px solid var(--rule-2)}
+.new:first-child{border-top:0;padding-top:0}
+.new time{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);padding-top:4px;font-variant-numeric:tabular-nums}
+.new p{font-size:15.5px;color:var(--ink-2)}
+.new p b{color:var(--ink);font-weight:600}
+
+/* ---------- about ---------- */
+.kv{display:grid;grid-template-columns:96px 1fr;gap:12px 22px;margin:0;font-size:15px}
+.kv dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:4px}
+.kv dd{margin:0;color:var(--ink-2)}
+.kv dd b{color:var(--ink);font-weight:600}
+
+footer{border-top:1px solid var(--rule);background:var(--ground-2)}
+.foot-in{max-width:1120px;margin:0 auto;padding:26px 34px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  h1 span,.kicker,.hero-right,.lede{opacity:1;transform:none}
+  .sec-b{opacity:1;transform:none}
+  .sec-h .rule{transform:scaleX(1)}
+  .die .blk-g,.die .die-edge,.die .route{opacity:1}
+}
+@media (max-width:920px){
+  .bar-in,.hero-in,.sheet,.foot-in{padding-left:20px;padding-right:20px}
+  .nav{gap:13px}.nav a{font-size:10px;letter-spacing:.06em}
+  .hero-in{padding-top:44px;padding-bottom:38px;gap:26px}
+  .hero-top{grid-template-columns:1fr;gap:26px;align-items:start}
+  .sec{grid-template-columns:1fr;gap:22px;padding:40px 0}
+  .sec-h{position:static}
+  .pub,.new{grid-template-columns:1fr;gap:6px}
+  .tag,.new time{padding-top:0}
+}
+@media (max-width:620px){.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">Jinhyeong&nbsp;Park <i>SKKU</i></a>
+    <div class="bar-right">
+      <nav class="nav" id="nav">
+        <a href="#research">Research</a>
+        <a href="#pubs">Publications</a>
+        <a href="#work">Work</a>
+        <a href="#news">News</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="tgl" id="tgl" type="button" aria-label="Switch colour theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-top">
+      <div>
+        <h1><span>Making expensive</span><span>computation</span><span>affordable.</span></h1>
+        <div class="kicker">HOMOMORPHIC ENCRYPTION · COMPUTER ARCHITECTURE · MEMORY SYSTEMS</div>
+      </div>
+      <div class="hero-right">
+        <div>Integrated M.S.–Ph.D. student</div>
+        <div><strong>Semiconductor Systems Engineering</strong></div>
+        <div>Sungkyunkwan University</div>
+        <div style="margin-top:10px"><strong>Intelligent Digital Systems Lab</strong></div>
+        <div>Advised by Prof. Jeongwoo Park</div>
+        <div class="hero-links">
+          <a href="mailto:irudajin@skku.edu">Email</a>
+          <a href="https://github.com/three-black-beans" rel="me">GitHub</a>
+          <!-- Add back once they exist:
+          <a href="https://scholar.google.com/citations?user=XXXX">Scholar</a>
+          <a href="cv.pdf">CV</a>
+          -->
+
+        </div>
+      </div>
+    </div>
+    <p class="lede">I work on computer architecture for privacy-preserving machine learning — currently, running <b>Transformer inference entirely on encrypted data</b>, where the honest implementation costs orders of magnitude more than anyone can afford.</p>
+  </div>
+</header>
+
+<div class="sheet">
+
+  <section class="sec" id="research">
+    <div class="sec-h">
+      <h2>Research</h2>
+      <div class="rule"></div>
+      <p>Click a block<br>to filter the page</p>
+    </div>
+    <div class="sec-b">
+      <p class="muted">Before encryption I worked on network-on-chip architectures for high-bandwidth memory interfaces, and took a 28&nbsp;nm FD-SOI test chip through back-end design to tapeout. The through-line is the same either way — a memory bottleneck that has to be solved in the architecture rather than routed around.</p>
+
+      <div class="die" id="die">
+        <svg viewBox="0 0 560 210" role="group" aria-label="Interactive floorplan of research areas. Select a block to filter publications and work.">
+          <g class="pad" aria-hidden="true">
+            <rect x="14" y="10" width="7" height="3"/><rect x="34" y="10" width="7" height="3"/><rect x="54" y="10" width="7" height="3"/><rect x="74" y="10" width="7" height="3"/><rect x="94" y="10" width="7" height="3"/><rect x="114" y="10" width="7" height="3"/><rect x="134" y="10" width="7" height="3"/><rect x="154" y="10" width="7" height="3"/><rect x="174" y="10" width="7" height="3"/><rect x="194" y="10" width="7" height="3"/><rect x="214" y="10" width="7" height="3"/><rect x="234" y="10" width="7" height="3"/><rect x="254" y="10" width="7" height="3"/><rect x="274" y="10" width="7" height="3"/><rect x="294" y="10" width="7" height="3"/><rect x="314" y="10" width="7" height="3"/><rect x="334" y="10" width="7" height="3"/><rect x="354" y="10" width="7" height="3"/><rect x="374" y="10" width="7" height="3"/><rect x="394" y="10" width="7" height="3"/><rect x="414" y="10" width="7" height="3"/><rect x="434" y="10" width="7" height="3"/><rect x="454" y="10" width="7" height="3"/><rect x="474" y="10" width="7" height="3"/><rect x="494" y="10" width="7" height="3"/><rect x="514" y="10" width="7" height="3"/><rect x="534" y="10" width="7" height="3"/>
+            <rect x="14" y="197" width="7" height="3"/><rect x="34" y="197" width="7" height="3"/><rect x="54" y="197" width="7" height="3"/><rect x="74" y="197" width="7" height="3"/><rect x="94" y="197" width="7" height="3"/><rect x="114" y="197" width="7" height="3"/><rect x="134" y="197" width="7" height="3"/><rect x="154" y="197" width="7" height="3"/><rect x="174" y="197" width="7" height="3"/><rect x="194" y="197" width="7" height="3"/><rect x="214" y="197" width="7" height="3"/><rect x="234" y="197" width="7" height="3"/><rect x="254" y="197" width="7" height="3"/><rect x="274" y="197" width="7" height="3"/><rect x="294" y="197" width="7" height="3"/><rect x="314" y="197" width="7" height="3"/><rect x="334" y="197" width="7" height="3"/><rect x="354" y="197" width="7" height="3"/><rect x="374" y="197" width="7" height="3"/><rect x="394" y="197" width="7" height="3"/><rect x="414" y="197" width="7" height="3"/><rect x="434" y="197" width="7" height="3"/><rect x="454" y="197" width="7" height="3"/><rect x="474" y="197" width="7" height="3"/><rect x="494" y="197" width="7" height="3"/><rect x="514" y="197" width="7" height="3"/><rect x="534" y="197" width="7" height="3"/>
+            <rect x="8" y="22" width="3" height="7"/><rect x="8" y="42" width="3" height="7"/><rect x="8" y="62" width="3" height="7"/><rect x="8" y="82" width="3" height="7"/><rect x="8" y="102" width="3" height="7"/><rect x="8" y="122" width="3" height="7"/><rect x="8" y="142" width="3" height="7"/><rect x="8" y="162" width="3" height="7"/><rect x="8" y="182" width="3" height="7"/>
+            <rect x="549" y="22" width="3" height="7"/><rect x="549" y="42" width="3" height="7"/><rect x="549" y="62" width="3" height="7"/><rect x="549" y="82" width="3" height="7"/><rect x="549" y="102" width="3" height="7"/><rect x="549" y="122" width="3" height="7"/><rect x="549" y="142" width="3" height="7"/><rect x="549" y="162" width="3" height="7"/><rect x="549" y="182" width="3" height="7"/>
+          </g>
+          <rect class="die-edge" x="6" y="6" width="548" height="198"/>
+
+          <!-- interconnect -->
+          <path class="route" id="rt1" d="M252 69 H264"/>
+          <path class="route" id="rt2" d="M414 69 H426"/>
+          <path class="route" id="rt3" d="M252 157 H264"/>
+          <path class="route" id="rt4" d="M137 114 V124"/>
+          <path class="route" id="rt5" d="M339 114 V124"/>
+          <path class="route" id="rt6" d="M479 114 V121 H398 V124"/>
+
+          <g class="blk-g act" data-area="fhe" tabindex="0" role="button" aria-pressed="false" aria-label="FHE inference engine, active since 2025">
+            <rect class="blk" x="22" y="24" width="230" height="90"/>
+            <rect class="pulse" x="26" y="28" width="222" height="82"/>
+            <text class="lbl" x="34" y="46">FHE INFERENCE ENGINE</text>
+            <text class="yr" x="34" y="60">CKKS · PACKING · BOOTSTRAPPING</text>
+            <text class="yr" x="34" y="102">2025 —</text>
+          </g>
+
+          <g class="blk-g act" data-area="mem" tabindex="0" role="button" aria-pressed="false" aria-label="Ciphertext memory system, active since 2026">
+            <rect class="blk" x="22" y="124" width="230" height="66"/>
+            <rect class="pulse" x="26" y="128" width="222" height="58"/>
+            <text class="lbl" x="34" y="146">CIPHERTEXT MEMORY SYSTEM</text>
+            <text class="yr" x="34" y="160">GPU–HOST PAGING · KV CACHE</text>
+            <text class="yr" x="34" y="180">2026 —</text>
+          </g>
+
+          <g class="blk-g" data-area="noc" tabindex="0" role="button" aria-pressed="false" aria-label="Network-on-chip, 2024 to 2025">
+            <rect class="blk" x="264" y="24" width="150" height="90"/>
+            <text class="lbl" x="276" y="46">NETWORK-ON-CHIP</text>
+            <text class="yr" x="276" y="60">HYBRID / HARDENED</text>
+            <text class="yr" x="276" y="102">2024 – 2025</text>
+          </g>
+
+          <g class="blk-g" data-area="hbm" tabindex="0" role="button" aria-pressed="false" aria-label="HBM interface, 2024">
+            <rect class="blk" x="426" y="24" width="106" height="90"/>
+            <text class="lbl" x="438" y="46">HBM I/F</text>
+            <text class="yr" x="438" y="60">32-CH CROSSBAR</text>
+            <text class="yr" x="438" y="102">2024</text>
+          </g>
+
+          <g class="blk-g" data-area="pd" tabindex="0" role="button" aria-pressed="false" aria-label="Physical design, taped out September 2025">
+            <rect class="blk" x="264" y="124" width="268" height="66"/>
+            <text class="lbl" x="276" y="146">PHYSICAL DESIGN</text>
+            <text class="yr" x="276" y="160">28 NM FD-SOI · TAPEOUT SEP 2025</text>
+          </g>
+
+          <g id="flits" aria-hidden="true"></g>
+        </svg>
+        <div class="die-foot">
+          <div class="die-cap" id="cap">Filled blocks are active work</div>
+          <button class="clear" id="clear" type="button">Clear filter</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pubs">
+    <div class="sec-h">
+      <h2>Publications</h2>
+      <div class="rule"></div>
+      <p>Reverse<br>chronological</p>
+    </div>
+    <div class="sec-b">
+      <div class="pubs">
+
+        <article class="pub f" data-area="fhe">
+          <div class="tag dim">Under&nbsp;review</div>
+          <div>
+            <h3>Efficient Transformer inference under fully homomorphic encryption</h3>
+            <p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park</p>
+            <div class="sub"><span class="chip dash">Decision pending</span><span class="flag">Title withheld until decision</span></div>
+          </div>
+        </article>
+
+        <article class="pub f" data-area="noc">
+          <div class="tag">ASP-DAC'26</div>
+          <div>
+            <h3>H²NoC: A Hybrid NoC Architecture for FPGAs with Hardened Interconnects</h3>
+            <p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park</p>
+            <div class="sub"><span class="chip">Oral</span><span class="chip">Jan 2026</span></div>
+          </div>
+        </article>
+
+        <article class="pub f" data-area="noc hbm">
+          <div class="tag">KCS'25</div>
+          <div>
+            <h3>Korean Conference on Semiconductors 2025</h3>
+            <p class="by"><em>Jinhyeong Park</em>, et&nbsp;al.</p>
+            <div class="sub"><span class="chip">Feb 2025</span><span class="flag">Confirm title &amp; authors</span></div>
+          </div>
+        </article>
+
+        <article class="pub f" data-area="noc hbm">
+          <div class="tag dim">IEIE'24</div>
+          <div>
+            <h3>A 32-channel NoC with single- and multi-flit support for improved HBM performance</h3>
+            <p class="by"><em>Jinhyeong Park</em>, et&nbsp;al.</p>
+            <div class="sub"><span class="chip">Fall Conference · Nov 2024</span><span class="flag">Confirm author order</span></div>
+          </div>
+        </article>
+
+        <article class="pub f" data-area="hbm noc">
+          <div class="tag">ISOCC'24</div>
+          <div>
+            <h3>MHC: A Multi-flit HBM Crossbar</h3>
+            <p class="by"><em>Jin-Hyeong Park</em>, et&nbsp;al.</p>
+            <div class="sub"><span class="chip">Oral · Sapporo</span><span class="chip">Aug 2024</span><span class="flag">Confirm full title</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="sec-h">
+      <h2>Selected work</h2>
+      <div class="rule"></div>
+      <p>Systems built,<br>not only papers</p>
+    </div>
+    <div class="sec-b">
+      <div class="work">
+
+        <article class="job f" data-area="fhe mem">
+          <div class="job-h"><h3>Encrypted Transformer inference</h3><span>2025 —</span></div>
+          <p>A co-designed execution pipeline for Transformer models under the CKKS scheme, aimed at the two costs that make encrypted inference impractical: bootstrapping depth and ciphertext memory. Results are held until the paper clears review.</p>
+          <div class="stack"><span>CKKS</span><span>CUDA</span><span>Phantom</span><span>BERT / GLUE</span></div>
+        </article>
+
+        <article class="job f" data-area="noc hbm">
+          <div class="job-h"><h3>H²NoC — hybrid network-on-chip</h3><span>2025</span></div>
+          <p>An FPGA network-on-chip that pairs soft routers with the device's hardened interconnect, sustaining bandwidth across a many-channel HBM interface without spending the fabric on the network itself.</p>
+          <div class="stack"><span>Verilog</span><span>Vivado</span><span>HBM</span><span>Alveo</span></div>
+        </article>
+
+        <article class="job f" data-area="pd">
+          <div class="job-h"><h3>28&nbsp;nm FD-SOI test chip</h3><span>2025</span></div>
+          <p>Back-end physical design for a multi-project-wafer SoC, carried from RTL hand-off to signoff and taped out in September 2025 — ten weeks from the start of the flow.</p>
+          <div class="stack"><span>Place &amp; route</span><span>LVS / DRC</span><span>Pad ring</span><span>Calibre</span></div>
+        </article>
+
+        <article class="job f" data-area="mem pd">
+          <div class="job-h"><h3>Research cluster &amp; EDA infrastructure</h3><span>Ongoing</span></div>
+          <p>Sole administrator of the lab's eight-node compute and FPGA cluster: InfiniBand and NFS/NIS operation, an AMD Alveo V80 brought up from JTAG flash to a ready device, and EDA license administration for the group.</p>
+          <div class="stack"><span>Linux</span><span>InfiniBand</span><span>Docker</span><span>Synopsys / Siemens</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="news">
+    <div class="sec-h"><h2>News</h2><div class="rule"></div></div>
+    <div class="sec-b">
+      <div class="news">
+        <div class="new"><time datetime="2026-08">2026-08</time><p>Began work toward <b>ISCA 2027</b> on memory systems for encrypted autoregressive inference.</p></div>
+        <div class="new"><time datetime="2026-07">2026-07</time><p>Submitted a first-author paper on <b>encrypted Transformer inference</b>. Under review.</p></div>
+        <div class="new"><time datetime="2026-02">2026-02</time><p>Attended <b>ISSCC 2026</b> in San Francisco.</p></div>
+        <div class="new"><time datetime="2026-01">2026-01</time><p>Presented <b>H²NoC</b> at ASP-DAC 2026.</p></div>
+        <div class="new"><time datetime="2025-09">2025-09</time><p>Our <b>28 nm FD-SOI test chip taped out</b>. Started the integrated M.S.–Ph.D. program at SKKU.</p></div>
+        <div class="new"><time datetime="2024-08">2024-08</time><p>Presented <b>MHC</b> at ISOCC 2024 in Sapporo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="sec-h"><h2>About</h2><div class="rule"></div></div>
+    <div class="sec-b">
+      <dl class="kv">
+        <dt>Education</dt>
+        <dd><b>Integrated M.S.–Ph.D.</b>, Semiconductor Systems Engineering, Sungkyunkwan University — 2025 to present<br><b>B.S.</b>, Sungkyunkwan University <span class="flag">Confirm major &amp; year</span></dd>
+        <dt>Teaching</dt>
+        <dd><b>Logic Circuit Design Lab</b> (ICE2005) — teaching assistant, two semesters. Designed and ran the term project, in which students build a systolic array and bring it up on an FPGA.<br><b>Circuit Design &amp; Lab</b> (SEE2007) — Fall 2026</dd>
+        <dt>Service</dt>
+        <dd>Lab journal club, five talks since 2025 — most recently on linear attention</dd>
+        <dt>Contact</dt>
+        <dd>irudajin@skku.edu · Suwon, Republic of Korea</dd>
+      </dl>
+    </div>
+  </section>
+
+</div>
+
+<footer><div class="foot-in"><span>Jinhyeong Park · irudajin@skku.edu</span><span>Updated August 2026</span></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- theme toggle ---- */
+  var root = document.documentElement, tgl = document.getElementById("tgl");
+  try{ var saved = localStorage.getItem("theme"); if(saved) root.setAttribute("data-theme", saved); }catch(e){}
+  function current(){
+    var set = root.getAttribute("data-theme");
+    if(set === "light" || set === "dark") return set;
+    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  tgl.addEventListener("click", function(){
+    var next = current() === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("theme", next); }catch(e){}
+  });
+
+  /* ---- section reveal ---- */
+  var secs = Array.prototype.slice.call(document.querySelectorAll(".sec"));
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("seen"); io.unobserve(e.target); } });
+    }, {rootMargin:"0px 0px -12% 0px", threshold:.08});
+    secs.forEach(function(s){ io.observe(s); });
+  } else { secs.forEach(function(s){ s.classList.add("seen"); }); }
+
+  /* ---- scrollspy ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+  if("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var id = e.target.id;
+        links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#"+id); });
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    secs.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* ---- floorplan: draw-in + flits + filtering ---- */
+  var die = document.getElementById("die");
+  var svg = die.querySelector("svg");
+  var groups = Array.prototype.slice.call(svg.querySelectorAll(".blk-g"));
+  var cap = document.getElementById("cap");
+  var clearBtn = document.getElementById("clear");
+  var items = Array.prototype.slice.call(document.querySelectorAll(".f"));
+  var NAMES = {fhe:"FHE inference engine", mem:"Ciphertext memory system", noc:"Network-on-chip", hbm:"HBM interface", pd:"Physical design"};
+  var active = null;
+
+  if("IntersectionObserver" in window){
+    var lit = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ die.classList.add("lit"); lit.disconnect(); } });
+    }, {threshold:.2});
+    lit.observe(die);
+  } else { die.classList.add("lit"); }
+
+  function apply(){
+    items.forEach(function(el){
+      var areas = (el.getAttribute("data-area")||"").split(/\s+/);
+      el.classList.toggle("off", !!active && areas.indexOf(active) === -1);
+    });
+    groups.forEach(function(g){
+      var on = g.getAttribute("data-area") === active;
+      g.classList.toggle("sel", on);
+      g.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    clearBtn.classList.toggle("show", !!active);
+    cap.textContent = active ? ("Showing " + NAMES[active]) : "Filled blocks are active work";
+  }
+  function pick(area){ active = (active === area) ? null : area; apply(); }
+
+  groups.forEach(function(g){
+    g.addEventListener("click", function(){ pick(g.getAttribute("data-area")); });
+    g.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); pick(g.getAttribute("data-area")); }
+    });
+  });
+  clearBtn.addEventListener("click", function(){ active = null; apply(); });
+
+  /* flits travelling the interconnect */
+  if(!reduce){
+    var NS = "http://www.w3.org/2000/svg";
+    var host = document.getElementById("flits");
+    var paths = ["rt1","rt2","rt3","rt4","rt5","rt6"].map(function(id){ return document.getElementById(id); });
+    var flits = [];
+    paths.forEach(function(p, i){
+      if(!p || !p.getTotalLength) return;
+      var len = p.getTotalLength();
+      for(var k = 0; k < 2; k++){
+        var r = document.createElementNS(NS, "rect");
+        r.setAttribute("class", "flit");
+        r.setAttribute("width", "4"); r.setAttribute("height", "2");
+        host.appendChild(r);
+        flits.push({el:r, path:p, len:len, t:(k*0.5 + i*0.17) % 1, v:0.0038 + (i%3)*0.0011});
+      }
+    });
+    var running = true;
+    document.addEventListener("visibilitychange", function(){ running = !document.hidden; });
+    (function tick(){
+      if(running){
+        for(var i = 0; i < flits.length; i++){
+          var f = flits[i];
+          f.t += f.v; if(f.t > 1) f.t -= 1;
+          var pt = f.path.getPointAtLength(f.t * f.len);
+          var fade = Math.min(1, Math.sin(f.t * Math.PI) * 2.2);
+          f.el.setAttribute("transform", "translate(" + (pt.x - 2) + "," + (pt.y - 1) + ")");
+          f.el.setAttribute("opacity", fade.toFixed(2));
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
+
+</body>
+</html>
