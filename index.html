@@ -116,26 +116,43 @@ h1 span:nth-child(3){animation-delay:.18s;color:var(--accent)}
 .clear:hover{background:var(--accent-wash)}
 
 .blk-g{cursor:pointer}
-.blk{fill:var(--surface);stroke:var(--rule);stroke-width:1;transition:stroke .2s,fill .2s}
-.blk-g.act .blk{stroke:var(--accent);fill:var(--accent-wash)}
-.blk-g:hover .blk,.blk-g:focus-visible .blk{stroke:var(--accent)}
-.blk-g.sel .blk{stroke:var(--accent);stroke-width:2;fill:var(--accent-wash)}
-.lbl{font-family:"IBM Plex Mono",monospace;font-size:8.5px;letter-spacing:.09em;fill:var(--ink-2);transition:fill .2s}
+.blk{fill:none;stroke:var(--rule);stroke-width:1;transition:stroke .22s,stroke-width .22s}
+.blk-g:hover .blk,.blk-g:focus-visible .blk{stroke:var(--accent-2)}
+.blk-g.act .blk{stroke:var(--accent)}
+.blk-g.sel .blk{stroke:var(--accent);stroke-width:1.8}
+.fillOff{fill:url(#mesh);opacity:.55;transition:opacity .22s}
+.blk-g:hover .fillOff{opacity:.9}
+.fillOn{fill:var(--accent-wash)}
+.mesh{fill:none;stroke:var(--rule);stroke-width:.6}
+.mesh.on{stroke:var(--accent-2);stroke-width:.5}
+.lbl{font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.11em;fill:var(--ink-2);transition:fill .22s}
 .blk-g.act .lbl,.blk-g:hover .lbl,.blk-g.sel .lbl{fill:var(--accent)}
-.yr{font-family:"IBM Plex Mono",monospace;font-size:7px;letter-spacing:.06em;fill:var(--ink-3)}
+.sub2{font-family:"IBM Plex Mono",monospace;font-size:7.6px;letter-spacing:.1em;fill:var(--ink-3)}
+.yr{font-family:"IBM Plex Mono",monospace;font-size:7.6px;letter-spacing:.1em;fill:var(--ink-3)}
 .pad{fill:var(--rule)}
-.die-edge{fill:none;stroke:var(--ink-3);stroke-width:1}
-.route{fill:none;stroke:var(--rule);stroke-width:1}
+.die-edge{fill:none;stroke:var(--ink-3);stroke-width:1.2;opacity:.75}
+.notch{fill:none;stroke:var(--accent);stroke-width:1.6}
+.route{fill:none;stroke:var(--rule);stroke-width:1.2}
+.via circle{fill:var(--ground-2);stroke:var(--rule);stroke-width:1.2}
+.port{fill:var(--ground-2);stroke:var(--rule);stroke-width:1;transition:stroke .22s,fill .22s}
+.blk-g.act .port{stroke:var(--accent);fill:var(--accent-wash)}
+.blk-g.sel .port{stroke:var(--accent);fill:var(--accent)}
 .flit{fill:var(--accent)}
-.blk-g,.die-edge,.route{opacity:0}
-.die.lit .blk-g,.die.lit .die-edge,.die.lit .route{opacity:1;transition:opacity .5s}
-.die.lit .blk-g:nth-of-type(2){transition-delay:.06s}
-.die.lit .blk-g:nth-of-type(3){transition-delay:.12s}
-.die.lit .blk-g:nth-of-type(4){transition-delay:.18s}
-.die.lit .blk-g:nth-of-type(5){transition-delay:.24s}
+.blk-g,.die-edge,.notch,.route,.via{opacity:0}
+.die.lit .blk-g,.die.lit .die-edge,.die.lit .notch,.die.lit .route,.die.lit .via{opacity:1;transition:opacity .55s}
+.die.lit .die-edge{opacity:.75}
+.die.lit .blk-g:nth-of-type(2){transition-delay:.07s}
+.die.lit .blk-g:nth-of-type(3){transition-delay:.14s}
+.die.lit .blk-g:nth-of-type(4){transition-delay:.21s}
+.die.lit .blk-g:nth-of-type(5){transition-delay:.28s}
 .pulse{fill:none;stroke:var(--accent);stroke-width:1;opacity:0}
-.die.lit .pulse{animation:breathe 3.4s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:0}50%{opacity:.4}}
+.die.lit .pulse{animation:breathe 3.8s ease-in-out infinite}
+.die.lit .blk-g:nth-of-type(2) .pulse{animation-delay:1.2s}
+@keyframes breathe{0%,100%{opacity:0}50%{opacity:.35}}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+.legend i{width:11px;height:11px;display:block;border:1px solid var(--rule)}
+.legend i.on{border-color:var(--accent);background:var(--accent-wash)}
 
 /* ---------- filterable items ---------- */
 .f{transition:opacity .35s,filter .35s}
@@ -155,6 +172,8 @@ h1 span:nth-child(3){animation-delay:.18s;color:var(--accent)}
 .chip.dash{border-style:dashed;color:var(--accent);border-color:var(--accent-2)}
 .flag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--flag-wash);color:var(--flag);padding:3px 7px}
 .eq{color:var(--accent);font-size:.72em;line-height:0;vertical-align:super;padding-left:1px}
+.dim-note{color:var(--ink-3);font-size:14px}
+.result{font-size:14.5px;color:var(--ink-2);margin-top:7px;padding-left:11px;border-left:2px solid var(--rule);max-width:62ch}
 .foot-note{font-size:13.5px;color:var(--ink-3);margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-2);max-width:60ch}
 
 /* ---------- work ---------- */
@@ -216,6 +235,7 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
         <a href="#research">Research</a>
         <a href="#pubs">Publications</a>
         <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
         <a href="#news">News</a>
         <a href="#about">About</a>
       </nav>
@@ -267,63 +287,88 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
       <p class="muted">Before encryption I worked on network-on-chip architectures for high-bandwidth memory interfaces, and took a 28&nbsp;nm FD-SOI test chip through back-end design to tapeout. The through-line is the same either way — a memory bottleneck that has to be solved in the architecture rather than routed around.</p>
 
       <div class="die" id="die">
-        <svg viewBox="0 0 560 210" role="group" aria-label="Interactive floorplan of research areas. Select a block to filter publications and work.">
-          <g class="pad" aria-hidden="true">
-            <rect x="14" y="10" width="7" height="3"/><rect x="34" y="10" width="7" height="3"/><rect x="54" y="10" width="7" height="3"/><rect x="74" y="10" width="7" height="3"/><rect x="94" y="10" width="7" height="3"/><rect x="114" y="10" width="7" height="3"/><rect x="134" y="10" width="7" height="3"/><rect x="154" y="10" width="7" height="3"/><rect x="174" y="10" width="7" height="3"/><rect x="194" y="10" width="7" height="3"/><rect x="214" y="10" width="7" height="3"/><rect x="234" y="10" width="7" height="3"/><rect x="254" y="10" width="7" height="3"/><rect x="274" y="10" width="7" height="3"/><rect x="294" y="10" width="7" height="3"/><rect x="314" y="10" width="7" height="3"/><rect x="334" y="10" width="7" height="3"/><rect x="354" y="10" width="7" height="3"/><rect x="374" y="10" width="7" height="3"/><rect x="394" y="10" width="7" height="3"/><rect x="414" y="10" width="7" height="3"/><rect x="434" y="10" width="7" height="3"/><rect x="454" y="10" width="7" height="3"/><rect x="474" y="10" width="7" height="3"/><rect x="494" y="10" width="7" height="3"/><rect x="514" y="10" width="7" height="3"/><rect x="534" y="10" width="7" height="3"/>
-            <rect x="14" y="197" width="7" height="3"/><rect x="34" y="197" width="7" height="3"/><rect x="54" y="197" width="7" height="3"/><rect x="74" y="197" width="7" height="3"/><rect x="94" y="197" width="7" height="3"/><rect x="114" y="197" width="7" height="3"/><rect x="134" y="197" width="7" height="3"/><rect x="154" y="197" width="7" height="3"/><rect x="174" y="197" width="7" height="3"/><rect x="194" y="197" width="7" height="3"/><rect x="214" y="197" width="7" height="3"/><rect x="234" y="197" width="7" height="3"/><rect x="254" y="197" width="7" height="3"/><rect x="274" y="197" width="7" height="3"/><rect x="294" y="197" width="7" height="3"/><rect x="314" y="197" width="7" height="3"/><rect x="334" y="197" width="7" height="3"/><rect x="354" y="197" width="7" height="3"/><rect x="374" y="197" width="7" height="3"/><rect x="394" y="197" width="7" height="3"/><rect x="414" y="197" width="7" height="3"/><rect x="434" y="197" width="7" height="3"/><rect x="454" y="197" width="7" height="3"/><rect x="474" y="197" width="7" height="3"/><rect x="494" y="197" width="7" height="3"/><rect x="514" y="197" width="7" height="3"/><rect x="534" y="197" width="7" height="3"/>
-            <rect x="8" y="22" width="3" height="7"/><rect x="8" y="42" width="3" height="7"/><rect x="8" y="62" width="3" height="7"/><rect x="8" y="82" width="3" height="7"/><rect x="8" y="102" width="3" height="7"/><rect x="8" y="122" width="3" height="7"/><rect x="8" y="142" width="3" height="7"/><rect x="8" y="162" width="3" height="7"/><rect x="8" y="182" width="3" height="7"/>
-            <rect x="549" y="22" width="3" height="7"/><rect x="549" y="42" width="3" height="7"/><rect x="549" y="62" width="3" height="7"/><rect x="549" y="82" width="3" height="7"/><rect x="549" y="102" width="3" height="7"/><rect x="549" y="122" width="3" height="7"/><rect x="549" y="142" width="3" height="7"/><rect x="549" y="162" width="3" height="7"/><rect x="549" y="182" width="3" height="7"/>
-          </g>
-          <rect class="die-edge" x="6" y="6" width="548" height="198"/>
+        <svg viewBox="0 0 640 300" role="group" aria-label="Interactive floorplan of research areas. Select a block to filter publications and work.">
+          <defs>
+            <pattern id="padH" width="18" height="4" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="7" height="3" class="pad"/></pattern>
+            <pattern id="padV" width="4" height="18" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="3" height="7" class="pad"/></pattern>
+            <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M7 0 L0 0 L0 7" class="mesh"/></pattern>
+            <pattern id="meshOn" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M7 0 L0 0 L0 7" class="mesh on"/></pattern>
+          </defs>
 
-          <!-- interconnect -->
-          <path class="route" id="rt1" d="M252 69 H264"/>
-          <path class="route" id="rt2" d="M414 69 H426"/>
-          <path class="route" id="rt3" d="M252 157 H264"/>
-          <path class="route" id="rt4" d="M137 114 V124"/>
-          <path class="route" id="rt5" d="M339 114 V124"/>
-          <path class="route" id="rt6" d="M479 114 V121 H398 V124"/>
+          <g aria-hidden="true">
+            <rect x="30" y="11" width="580" height="3" fill="url(#padH)"/>
+            <rect x="30" y="286" width="580" height="3" fill="url(#padH)"/>
+            <rect x="11" y="30" width="3" height="240" fill="url(#padV)"/>
+            <rect x="626" y="30" width="3" height="240" fill="url(#padV)"/>
+          </g>
+          <path class="die-edge" d="M24 24 H616 V276 H40 L24 260 Z"/>
+          <path class="notch" d="M24 260 L40 276"/>
+
+          <path class="route" id="rt1" d="M292 96 H312"/>
+          <path class="route" id="rt2" d="M452 96 H472"/>
+          <path class="route" id="rt3" d="M292 212 H312"/>
+          <path class="route" id="rt4" d="M160 150 V174"/>
+          <path class="route" id="rt5" d="M382 150 V174"/>
+          <path class="route" id="rt6" d="M534 150 V162 H504 V174"/>
+          <g class="via"><circle cx="534" cy="162" r="2.2"/><circle cx="504" cy="162" r="2.2"/></g>
 
           <g class="blk-g act" data-area="fhe" tabindex="0" role="button" aria-pressed="false" aria-label="FHE inference engine, active since 2025">
-            <rect class="blk" x="22" y="24" width="230" height="90"/>
-            <rect class="pulse" x="26" y="28" width="222" height="82"/>
-            <text class="lbl" x="34" y="46">FHE INFERENCE ENGINE</text>
-            <text class="yr" x="34" y="60">CKKS · PACKING · BOOTSTRAPPING</text>
-            <text class="yr" x="34" y="102">2025 —</text>
+            <rect class="blk" x="44" y="42" width="248" height="108"/>
+            <rect class="fillOn" x="45" y="43" width="246" height="106"/>
+            <rect class="pulse" x="50" y="48" width="236" height="96"/>
+            <text class="lbl" x="60" y="70">FHE INFERENCE ENGINE</text>
+            <text class="sub2" x="60" y="86">CKKS · PACKING · BOOTSTRAPPING</text>
+            <text class="yr" x="60" y="134">2025 —</text>
+            <rect class="port" x="288" y="92" width="8" height="8"/>
+            <rect class="port" x="156" y="146" width="8" height="8"/>
           </g>
 
           <g class="blk-g act" data-area="mem" tabindex="0" role="button" aria-pressed="false" aria-label="Ciphertext memory system, active since 2026">
-            <rect class="blk" x="22" y="124" width="230" height="66"/>
-            <rect class="pulse" x="26" y="128" width="222" height="58"/>
-            <text class="lbl" x="34" y="146">CIPHERTEXT MEMORY SYSTEM</text>
-            <text class="yr" x="34" y="160">GPU–HOST PAGING · KV CACHE</text>
-            <text class="yr" x="34" y="180">2026 —</text>
+            <rect class="blk" x="44" y="174" width="248" height="84"/>
+            <rect class="fillOn" x="45" y="175" width="246" height="82"/>
+            <rect class="pulse" x="50" y="180" width="236" height="72"/>
+            <text class="lbl" x="60" y="202">CIPHERTEXT MEMORY SYSTEM</text>
+            <text class="sub2" x="60" y="218">GPU–HOST PAGING · KV CACHE</text>
+            <text class="yr" x="60" y="244">2026 —</text>
+            <rect class="port" x="288" y="208" width="8" height="8"/>
+            <rect class="port" x="156" y="170" width="8" height="8"/>
           </g>
 
           <g class="blk-g" data-area="noc" tabindex="0" role="button" aria-pressed="false" aria-label="Network-on-chip, 2024 to 2025">
-            <rect class="blk" x="264" y="24" width="150" height="90"/>
-            <text class="lbl" x="276" y="46">NETWORK-ON-CHIP</text>
-            <text class="yr" x="276" y="60">HYBRID / HARDENED</text>
-            <text class="yr" x="276" y="102">2024 – 2025</text>
+            <rect class="blk" x="312" y="42" width="140" height="108"/>
+            <rect class="fillOff" x="313" y="43" width="138" height="106"/>
+            <text class="lbl" x="328" y="70">NETWORK-ON-CHIP</text>
+            <text class="sub2" x="328" y="86">HYBRID · HARDENED</text>
+            <text class="yr" x="328" y="134">2024 – 2025</text>
+            <rect class="port" x="308" y="92" width="8" height="8"/>
+            <rect class="port" x="448" y="92" width="8" height="8"/>
+            <rect class="port" x="378" y="146" width="8" height="8"/>
           </g>
 
           <g class="blk-g" data-area="hbm" tabindex="0" role="button" aria-pressed="false" aria-label="HBM interface, 2024">
-            <rect class="blk" x="426" y="24" width="106" height="90"/>
-            <text class="lbl" x="438" y="46">HBM I/F</text>
-            <text class="yr" x="438" y="60">32-CH CROSSBAR</text>
-            <text class="yr" x="438" y="102">2024</text>
+            <rect class="blk" x="472" y="42" width="124" height="108"/>
+            <rect class="fillOff" x="473" y="43" width="122" height="106"/>
+            <text class="lbl" x="488" y="70">HBM I/F</text>
+            <text class="sub2" x="488" y="86">32-CH CROSSBAR</text>
+            <text class="yr" x="488" y="134">2024</text>
+            <rect class="port" x="468" y="92" width="8" height="8"/>
+            <rect class="port" x="530" y="146" width="8" height="8"/>
           </g>
 
           <g class="blk-g" data-area="pd" tabindex="0" role="button" aria-pressed="false" aria-label="Physical design, taped out September 2025">
-            <rect class="blk" x="264" y="124" width="268" height="66"/>
-            <text class="lbl" x="276" y="146">PHYSICAL DESIGN</text>
-            <text class="yr" x="276" y="160">28 NM FD-SOI · TAPEOUT SEP 2025</text>
+            <rect class="blk" x="312" y="174" width="284" height="84"/>
+            <rect class="fillOff" x="313" y="175" width="282" height="82"/>
+            <text class="lbl" x="328" y="202">PHYSICAL DESIGN</text>
+            <text class="sub2" x="328" y="218">28 NM FD-SOI · TAPEOUT SEP 2025</text>
+            <rect class="port" x="308" y="208" width="8" height="8"/>
+            <rect class="port" x="378" y="170" width="8" height="8"/>
+            <rect class="port" x="500" y="170" width="8" height="8"/>
           </g>
 
           <g id="flits" aria-hidden="true"></g>
         </svg>
         <div class="die-foot">
-          <div class="die-cap" id="cap">Filled blocks are active work</div>
+          <div class="legend"><span><i class="on"></i>Active</span><span><i></i>Past work</span><span id="cap">Click a block to filter</span></div>
           <button class="clear" id="clear" type="button">Clear filter</button>
         </div>
       </div>
@@ -339,20 +384,21 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
     <div class="sec-b">
       <div class="pubs">
 
-        <article class="pub f" data-area="fhe">
+        <article class="pub f" data-area="fhe mem">
           <div class="tag dim">Under&nbsp;review</div>
           <div>
             <h3>Efficient Transformer inference under fully homomorphic encryption</h3>
-            <p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park</p>
+            <p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park<sup class="eq">‡</sup></p>
             <div class="sub"><span class="chip dash">Decision pending</span><span class="flag">Title withheld until decision</span></div>
           </div>
         </article>
 
-        <article class="pub f" data-area="noc">
+        <article class="pub f" data-area="noc hbm">
           <div class="tag">ASP-DAC'26</div>
           <div>
             <h3>H²NoC: A Hybrid NoC Architecture for FPGAs with Hardened Interconnects</h3>
-            <p class="by"><em>Jinhyeong Park</em><sup class="eq">†</sup>, Younggil Jeong<sup class="eq">†</sup>, Jeongwoo Park</p>
+            <p class="by"><em>Jinhyeong Park</em><sup class="eq">†</sup>, Younggil Jeong<sup class="eq">†</sup>, Jeongwoo Park<sup class="eq">‡</sup></p>
+            <p class="result">First design to drive all 32 HBM2E channels on a multi-die FPGA — 391&nbsp;GB/s peak, 2.19× the bandwidth-per-LUT of prior work.</p>
             <div class="sub"><span class="chip">Oral</span><span class="chip">Jan 2026</span></div>
           </div>
         </article>
@@ -361,7 +407,7 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
           <div class="tag">KCS'25</div>
           <div>
             <h3>Korean Conference on Semiconductors 2025</h3>
-            <p class="by"><em>Jinhyeong Park</em><sup class="eq">†</sup>, et&nbsp;al.</p>
+            <p class="by"><em>Jinhyeong Park</em>, et&nbsp;al.</p>
             <div class="sub"><span class="chip">Oral</span><span class="chip">Feb 2025</span><span class="flag">Confirm title &amp; co-author</span></div>
           </div>
         </article>
@@ -369,14 +415,15 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
         <article class="pub f" data-area="hbm noc">
           <div class="tag">ISOCC'24</div>
           <div>
-            <h3>MHC: A Multi-flit HBM Crossbar</h3>
-            <p class="by"><em>Jin-Hyeong Park</em><sup class="eq">†</sup>, et&nbsp;al.</p>
-            <div class="sub"><span class="chip">Oral · Sapporo</span><span class="chip">Aug 2024</span><span class="flag">Confirm full title &amp; co-authors</span></div>
+            <h3>MHC: Multi-flit HBM Crossbar with Enhancing Performance and Resource Utilization</h3>
+            <p class="by">Jaehun Jung, <em>Jin-Hyeong Park</em>, Young-Gil Jeong, Jeongwoo Park<sup class="eq">‡</sup></p>
+            <p class="result">A butterfly-fat-tree crossbar with multi-flit packets on an Alveo U280 — 96.9&nbsp;GB/s peak, 96.2% fewer flip-flops than the prior interconnect.</p>
+            <div class="sub"><span class="chip">Oral · DCAS2 · Sapporo</span><span class="chip">Aug 2024</span></div>
           </div>
         </article>
 
       </div>
-      <p class="foot-note"><sup class="eq">†</sup> Equal contribution. Three authors contributed equally on ISOCC'24, two on KCS'25 and ASP-DAC'26.</p>
+      <p class="foot-note"><sup class="eq">†</sup> Equal contribution &nbsp;·&nbsp; <sup class="eq">‡</sup> Corresponding author</p>
     </div>
   </section>
 
@@ -417,6 +464,35 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
     </div>
   </section>
 
+  <section class="sec" id="experience">
+    <div class="sec-h">
+      <h2>Experience</h2>
+      <div class="rule"></div>
+      <p>Industry before<br>graduate school</p>
+    </div>
+    <div class="sec-b">
+      <div class="work">
+        <article class="job">
+          <div class="job-h"><h3>Intelligent Digital Systems Lab, SKKU</h3><span>Dec 2023 — present</span></div>
+          <p>Undergraduate researcher, then integrated M.S.&ndash;Ph.D. student. Started on an NPU project targeting the Alveo U280, responsible for the network-on-chip between HBM and the on-chip SRAM banks — the work that became MHC and later H&sup2;NoC.</p>
+          <div class="stack"><span>Verilog</span><span>Vivado</span><span>Alveo U280</span><span>HBM2E</span></div>
+        </article>
+
+        <article class="job">
+          <div class="job-h"><h3>Cocone M — Backend Engineer</h3><span>Mar — Dec 2023</span></div>
+          <p>Server-side development for a live consumer service.</p>
+          <div class="stack"><span>Java</span><span>Spring</span><span>MySQL</span><span>Redis</span></div>
+        </article>
+
+        <article class="job">
+          <div class="job-h"><h3>Transverse — Backend Engineer</h3><span>Aug 2021 — Feb 2023</span></div>
+          <p>Eighteen months building and operating production backend services before returning to finish the degree. Most of what I know about systems that have to stay up, I learned here.</p>
+          <div class="stack"><span>Python</span><span>Django</span><span>gRPC</span><span>Kubernetes</span><span>AWS / GCP</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="news">
     <div class="sec-h"><h2>News</h2><div class="rule"></div></div>
     <div class="sec-b">
@@ -436,11 +512,25 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
     <div class="sec-b">
       <dl class="kv">
         <dt>Education</dt>
-        <dd><b>Integrated M.S.–Ph.D.</b>, Semiconductor Systems Engineering, Sungkyunkwan University — 2025 to present<br><b>B.S.</b>, Sungkyunkwan University <span class="flag">Confirm major &amp; year</span></dd>
+        <dd><b>Integrated M.S.–Ph.D.</b>, Semiconductor Systems Engineering, Sungkyunkwan University — 2025 to present<br>
+            <b>B.S.</b>, Electronic &amp; Electrical Engineering (advanced track) and Biomechatronics, Sungkyunkwan University — 2018 to 2025<br>
+            <span class="dim-note">Studies interrupted 2021–2023 for full-time engineering work.</span></dd>
+        <dt>Awards</dt>
+        <dd><b>Excellence Award</b>, SKKU AI Semiconductor Design Contest, 2023 — a GEMM-convolution CNN accelerator co-processor on a Zybo Z7-20<br>
+            <b>Finalist</b>, National AI Semiconductor Design Contest (Ministry of Science and ICT), 2022</dd>
         <dt>Teaching</dt>
         <dd><b>Logic Circuit Design Lab</b> (ICE2005) — teaching assistant, Spring 2025 and Spring 2026. Designed and ran the term project, in which students build a systolic array and bring it up on an FPGA.<br>
             <b>Probability and Random Processes</b> — teaching assistant, Fall 2025<br>
             <b>Digital Systems</b> — teaching assistant, Fall 2025</dd>
+        <dt>Training</dt>
+        <dd>Cell-Based Chip Design, Front-End — KAIST IDEC, 2024<br>
+            Understanding DRAM Behavior III — SK hynix, 2023</dd>
+        <dt>Tools</dt>
+        <dd><b>RTL &amp; verification</b> — Verilog, VCS, Verdi, ModelSim, Verilator<br>
+            <b>ASIC flow</b> — Design Compiler, PrimeTime, Formality, Calibre, Cadence Virtuoso<br>
+            <b>FPGA</b> — Vivado, Vitis, Quartus, Alveo U280 / V80, Nexys A7<br>
+            <b>Encryption &amp; ML</b> — CKKS (Phantom, Cheddar), PyTorch, CUDA<br>
+            <b>Systems</b> — Linux, InfiniBand, NFS/NIS, Docker, Kubernetes</dd>
         <dt>Service</dt>
         <dd>Lab journal club, five talks since 2025 — most recently on linear attention</dd>
         <dt>Contact</dt>
@@ -522,7 +612,7 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
       g.setAttribute("aria-pressed", on ? "true" : "false");
     });
     clearBtn.classList.toggle("show", !!active);
-    cap.textContent = active ? ("Showing " + NAMES[active]) : "Filled blocks are active work";
+    cap.textContent = active ? ("Showing " + NAMES[active]) : "Click a block to filter";
   }
   function pick(area){ active = (active === area) ? null : area; apply(); }
 
