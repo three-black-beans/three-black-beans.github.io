@@ -437,15 +437,15 @@ footer{border-top:1px solid var(--rule);background:var(--ground-2)}
       <div class="work">
 
         <article class="job f" data-area="fhe mem">
-          <div class="job-h"><h3>Encrypted Transformer inference</h3><span>2025 —</span></div>
-          <p>A co-designed execution pipeline for Transformer models under the CKKS scheme, aimed at the two costs that make encrypted inference impractical: bootstrapping depth and ciphertext memory. Results are held until the paper clears review.</p>
+          <div class="job-h"><h3>Non-interactive secure Transformer inference</h3><span>2025 —</span></div>
+          <p>The server runs the whole model on encrypted data and answers in a single round trip — no client in the loop mid-inference, which is what separates this line of work from interactive MPC protocols. My part targets the two costs that keep it impractical: bootstrapping depth and ciphertext memory.</p>
           <div class="stack"><span>CKKS</span><span>CUDA</span><span>Phantom</span><span>BERT / GLUE</span></div>
         </article>
 
         <article class="job f" data-area="noc hbm">
-          <div class="job-h"><h3>H²NoC — hybrid network-on-chip</h3><span>2025</span></div>
-          <p>An FPGA network-on-chip that pairs soft routers with the device's hardened interconnect, sustaining bandwidth across a many-channel HBM interface without spending the fabric on the network itself.</p>
-          <div class="stack"><span>Verilog</span><span>Vivado</span><span>HBM</span><span>Alveo</span></div>
+          <div class="job-h"><h3>Interconnect in front of HBM</h3><span>2024 — 2025</span></div>
+          <p>On an FPGA, what limits usable HBM bandwidth is not the memory but the crossbar sitting in front of it. Three papers on that interface: multi-flit packets over a butterfly-fat-tree, a 32-channel design supporting both single and multi-flit traffic, and finally a hybrid network that borrows the device's hardened interconnect to drive all 32 channels at once.</p>
+          <div class="stack"><span>Verilog</span><span>Vivado</span><span>HBM2E</span><span>Alveo U280</span></div>
         </article>
 
         <article class="job f" data-area="pd">
