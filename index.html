@@ -5,661 +5,319 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Jinhyeong Park — computer architecture for privacy-preserving machine learning. Integrated M.S.-Ph.D. student, Intelligent Digital Systems Lab, Sungkyunkwan University.">
 <meta name="author" content="Jinhyeong Park">
-<meta name="theme-color" content="#0A1120">
+<meta name="theme-color" content="#0B1220">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A1120'/%3E%3Crect x='5' y='6' width='13' height='20' fill='none' stroke='%23E29257' stroke-width='2'/%3E%3Crect x='21' y='6' width='6' height='9' fill='none' stroke='%23415068' stroke-width='2'/%3E%3Crect x='21' y='18' width='6' height='8' fill='none' stroke='%23415068' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://three-black-beans.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jinhyeong Park">
 <meta property="og:url" content="https://three-black-beans.github.io/">
-<meta property="og:description" content="Computer architecture for privacy-preserving machine learning.">
+<meta property="og:description" content="Computer architecture for privacy-preserving machine learning: encrypted AI inference, HBM-to-chip interconnect, chip design.">
 <title>Jinhyeong Park</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 <style>
-/* dark-first: :root carries dark, light is the override */
 :root{
-  --ground:#0A1120; --ground-2:#0D1626; --surface:#111C2F;
-  --ink:#E9EDF4; --ink-2:#9CAABF; --ink-3:#68778F;
-  --rule:#1E2B41; --rule-2:#16202F;
-  --accent:#E29257; --accent-2:#B87342; --accent-wash:#1F1A17; --accent-glow:#E2925733;
-  --flag:#C9A961; --flag-wash:#221E14;
+  --bg:#FFFFFF; --bg-2:#F5F6F8; --ink:#111827; --ink-2:#374151; --ink-3:#5B6472; --rule:#E3E6EB;
+  --d-bg:#0B1220; --d-ink:#F3F5F8; --d-ink-2:#C5CDD8; --d-ink-3:#AEB8C6; --d-rule:#263247;
+  --fhe:#A8461A; --noc:#1F5FA8; --chip:#6B4FA0;
+  --fhe-wash:#FBEFE7; --noc-wash:#E9F1FB; --chip-wash:#F1ECF8;
 }
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    --ground:#EDF0F5; --ground-2:#F6F8FA; --surface:#FFFFFF;
-    --ink:#101827; --ink-2:#4C5A6E; --ink-3:#78879C;
-    --rule:#D3DAE4; --rule-2:#E5EAF0;
-    --accent:#9E4E1D; --accent-2:#C07540; --accent-wash:#F6ECE3; --accent-glow:#9E4E1D22;
-    --flag:#7A6118; --flag-wash:#F4EEDC;
-  }
-}
-:root[data-theme="light"]{
-  --ground:#EDF0F5; --ground-2:#F6F8FA; --surface:#FFFFFF;
-  --ink:#101827; --ink-2:#4C5A6E; --ink-3:#78879C;
-  --rule:#D3DAE4; --rule-2:#E5EAF0;
-  --accent:#9E4E1D; --accent-2:#C07540; --accent-wash:#F6ECE3; --accent-glow:#9E4E1D22;
-  --flag:#7A6118; --flag-wash:#F4EEDC;
-}
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{
-  margin:0;background:var(--ground);color:var(--ink);
-  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
-  font-size:16.5px;line-height:1.64;-webkit-font-smoothing:antialiased;
-}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
 a{color:inherit}
-p{margin:0;max-width:66ch}
-.muted{color:var(--ink-2)}
+p{margin:0}
+h1,h2,h3{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
-/* ---------- top bar ---------- */
-.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ground) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
-.bar-in{max-width:1120px;margin:0 auto;padding:0 34px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:baseline;gap:9px}
-.brand i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--ink-3);font-weight:400}
-.bar-right{display:flex;align-items:center;gap:20px}
-.nav{display:flex;gap:20px}
-.nav a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
-.nav a:hover,.nav a:focus-visible{color:var(--accent)}
-.nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
-.tgl{background:none;border:1px solid var(--rule);color:var(--ink-3);width:30px;height:30px;cursor:pointer;display:grid;place-items:center;padding:0;transition:color .18s,border-color .18s}
-.tgl:hover{color:var(--accent);border-color:var(--accent-2)}
-.tgl svg{width:14px;height:14px;display:block}
-.tgl .sun{display:none}
-:root[data-theme="light"] .tgl .sun{display:block}
-:root[data-theme="light"] .tgl .moon{display:none}
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]) .tgl .sun{display:block}
-  :root:not([data-theme="dark"]) .tgl .moon{display:none}
-}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid #1C2638}
+.bar .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bar .name{font-weight:700;font-size:17px;text-decoration:none;color:var(--d-ink);letter-spacing:-.01em}
+.bar nav{display:flex;gap:24px}
+.bar nav a{font-size:15px;color:var(--d-ink-2);text-decoration:none}
+.bar nav a:hover,.bar nav a:focus-visible{color:#fff}
 
-/* ---------- hero ---------- */
-.hero{border-bottom:1px solid var(--rule);background:var(--ground-2);overflow:hidden}
-.hero-in{max-width:1120px;margin:0 auto;padding:70px 34px 56px;display:flex;flex-direction:column;gap:34px}
-.hero-top{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
-h1{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(38px,6vw,60px);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h1 span{display:block;opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards}
-h1 span:nth-child(2){animation-delay:.09s}
-h1 span:nth-child(3){animation-delay:.18s;color:var(--accent)}
-@keyframes rise{to{opacity:1;transform:none}}
-.kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-top:20px;opacity:0;animation:rise .7s .34s cubic-bezier(.2,.7,.3,1) forwards}
-.hero-right{display:flex;flex-direction:column;gap:5px;padding-bottom:6px;opacity:0;animation:rise .7s .26s cubic-bezier(.2,.7,.3,1) forwards}
-.hero-right div{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
-.hero-right strong{color:var(--ink);font-weight:600}
-.hero-links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:14px}
-.hero-links a{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.07em;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px;transition:color .18s,border-color .18s}
-.hero-links a:hover,.hero-links a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
-.lede{font-size:19.5px;line-height:1.58;max-width:60ch;text-wrap:pretty;opacity:0;animation:rise .7s .42s cubic-bezier(.2,.7,.3,1) forwards}
-.lede b{font-weight:600;color:var(--ink);box-shadow:inset 0 -.45em 0 var(--accent-glow)}
+/* hero (dark stage) */
+.stage{background:radial-gradient(1200px 620px at 75% 38%,#16233A 0%,#0B1220 62%);color:var(--d-ink);padding:36px 0 48px}
+.stage .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center;min-height:520px}
+.eyebrow{font-size:15px;font-weight:600;color:var(--d-ink-2)}
+.stage h1{font-size:58px;line-height:1.04;letter-spacing:-.035em;margin:12px 0 20px;font-weight:700}
+.stage h1 span{color:#FF9A57}
+.who{font-size:19px;font-weight:650}
+.lede{font-size:18px;line-height:1.62;color:var(--d-ink-2);margin:8px 0 24px;max-width:33em}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{font-size:15px;font-weight:550;text-decoration:none;padding:8px 15px;border:1px solid #334155;border-radius:8px;color:var(--d-ink)}
+.links a:hover,.links a:focus-visible{border-color:var(--d-ink-3)}
+.links a.primary{background:var(--d-ink);color:var(--d-bg);border-color:var(--d-ink)}
+.viz canvas{display:block;width:100%;height:540px}
+.viz .hint{font-size:13.5px;color:var(--d-ink-3);text-align:right;margin-top:-8px}
+.viz.no3d canvas,.viz.no3d .hint{display:none}
+.viz.no3d::after{content:"Interactive 3D view unavailable in this browser.";display:block;padding:160px 0;text-align:center;font-size:15px;color:var(--d-ink-3)}
 
-/* ---------- sections ---------- */
-.sheet{max-width:1120px;margin:0 auto;padding:0 34px}
-.sec{display:grid;grid-template-columns:212px 1fr;gap:56px;padding:58px 0;border-bottom:1px solid var(--rule)}
-.sec:last-of-type{border-bottom:0}
-.sec-h{position:sticky;top:96px;align-self:start}
-.sec-h h2{font-family:Archivo,sans-serif;font-weight:700;font-size:25px;line-height:1.1;letter-spacing:-.022em;margin:0;text-wrap:balance}
-.sec-h .rule{width:34px;height:2px;background:var(--accent);margin-top:14px;transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.3,1)}
-.sec.seen .sec-h .rule{transform:scaleX(1)}
-.sec-h p{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--ink-3);margin:12px 0 0;line-height:1.6}
-.sec-b{min-width:0;display:flex;flex-direction:column;gap:22px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.3,1)}
-.sec.seen .sec-b{opacity:1;transform:none}
+/* research areas */
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.dot.fhe,[data-area="fhe"]>.dot{background:#E0702F}
+.dot.noc,[data-area="noc"]>.dot{background:#2F7BD0}
+.dot.chip,[data-area="chip"]>.dot{background:#8A63C9}
+.areas{display:flex;gap:12px;margin-top:22px}
+.area{flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:baseline;padding:16px 18px;border:1px solid var(--d-rule);border-radius:10px;background:rgba(255,255,255,.03);cursor:pointer;color:var(--d-ink);font:inherit;text-align:left;transition:border-color .2s,background .2s}
+.area .dot{transform:translateY(-1px)}
+.area h3{font-size:17.5px;font-weight:650;letter-spacing:-.01em}
+.area p{grid-column:2/4;color:var(--d-ink-2);font-size:15.5px;line-height:1.55}
+.area .badge{font-size:13.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.area[data-area="fhe"] .badge{color:#FF9A57;background:rgba(255,154,87,.13)}
+.area[data-area="noc"] .badge{color:#6FB3FF;background:rgba(111,179,255,.13)}
+.area[data-area="chip"] .badge{color:#BFA2FF;background:rgba(191,162,255,.13)}
+.area.on[data-area="fhe"]{border-color:#FF9A57;background:rgba(255,154,87,.10)}
+.area.on[data-area="noc"]{border-color:#6FB3FF;background:rgba(111,179,255,.10)}
+.area.on[data-area="chip"]{border-color:#BFA2FF;background:rgba(191,162,255,.10)}
+.area:focus-visible{outline:2px solid var(--d-ink);outline-offset:2px}
 
-/* ---------- floorplan ---------- */
-.die{background:var(--surface);border:1px solid var(--rule);padding:20px 20px 14px;display:flex;flex-direction:column;gap:12px}
-.die svg{width:100%;height:auto;display:block;overflow:visible}
-.die-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.die-cap{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
-.clear{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--accent-2);color:var(--accent);padding:4px 9px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
-.clear.show{opacity:1;pointer-events:auto}
-.clear:hover{background:var(--accent-wash)}
+/* body sections (light) */
+.sec{display:grid;grid-template-columns:200px 1fr;gap:48px;padding:64px 0;border-top:1px solid var(--rule)}
+.sec:first-of-type{border-top:0}
+.sec-h h2{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.sec-h p{font-size:15px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.sec-b{min-width:0}
 
-.blk-g{cursor:pointer}
-.blk{fill:none;stroke:var(--rule);stroke-width:1;transition:stroke .22s,stroke-width .22s}
-.blk-g:hover .blk,.blk-g:focus-visible .blk{stroke:var(--accent-2)}
-.blk-g.act .blk{stroke:var(--accent)}
-.blk-g.sel .blk{stroke:var(--accent);stroke-width:1.8}
-.fillOff{fill:url(#mesh);opacity:.55;transition:opacity .22s}
-.blk-g:hover .fillOff{opacity:.9}
-.fillOn{fill:var(--accent-wash)}
-.mesh{fill:none;stroke:var(--rule);stroke-width:.6}
-.mesh.on{stroke:var(--accent-2);stroke-width:.5}
-.lbl{font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.11em;fill:var(--ink-2);transition:fill .22s}
-.blk-g.act .lbl,.blk-g:hover .lbl,.blk-g.sel .lbl{fill:var(--accent)}
-.sub2{font-family:"IBM Plex Mono",monospace;font-size:7.6px;letter-spacing:.1em;fill:var(--ink-3)}
-.yr{font-family:"IBM Plex Mono",monospace;font-size:7.6px;letter-spacing:.1em;fill:var(--ink-3)}
-.pad{fill:var(--rule)}
-.die-edge{fill:none;stroke:var(--ink-3);stroke-width:1.2;opacity:.75}
-.notch{fill:none;stroke:var(--accent);stroke-width:1.6}
-.route{fill:none;stroke:var(--rule);stroke-width:1.2}
-.via circle{fill:var(--ground-2);stroke:var(--rule);stroke-width:1.2}
-.port{fill:var(--ground-2);stroke:var(--rule);stroke-width:1;transition:stroke .22s,fill .22s}
-.blk-g.act .port{stroke:var(--accent);fill:var(--accent-wash)}
-.blk-g.sel .port{stroke:var(--accent);fill:var(--accent)}
-.flit{fill:var(--accent)}
-.blk-g,.die-edge,.notch,.route,.via{opacity:0}
-.die.lit .blk-g,.die.lit .die-edge,.die.lit .notch,.die.lit .route,.die.lit .via{opacity:1;transition:opacity .55s}
-.die.lit .die-edge{opacity:.75}
-.die.lit .blk-g:nth-of-type(2){transition-delay:.07s}
-.die.lit .blk-g:nth-of-type(3){transition-delay:.14s}
-.die.lit .blk-g:nth-of-type(4){transition-delay:.21s}
-.die.lit .blk-g:nth-of-type(5){transition-delay:.28s}
-.pulse{fill:none;stroke:var(--accent);stroke-width:1;opacity:0}
-.die.lit .pulse{animation:breathe 3.8s ease-in-out infinite}
-.die.lit .blk-g:nth-of-type(2) .pulse{animation-delay:1.2s}
-@keyframes breathe{0%,100%{opacity:0}50%{opacity:.35}}
-.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.legend span{display:flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
-.legend i{width:11px;height:11px;display:block;border:1px solid var(--rule)}
-.legend i.on{border-color:var(--accent);background:var(--accent-wash)}
-
-/* ---------- filterable items ---------- */
-.f{transition:opacity .35s,filter .35s}
-.f.off{opacity:.2;filter:saturate(.3)}
-
-/* ---------- publications ---------- */
-.pubs{display:flex;flex-direction:column}
-.pub{display:grid;grid-template-columns:118px 1fr;gap:22px;padding:15px 0;border-top:1px solid var(--rule-2)}
+.pub{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--rule);transition:background .3s}
 .pub:first-child{border-top:0;padding-top:0}
-.tag{font-family:Archivo,sans-serif;font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--accent);padding-top:2px;font-variant-numeric:tabular-nums}
-.tag.dim{color:var(--ink-3)}
-.pub h3{font-size:17px;font-weight:600;line-height:1.42;margin:0 0 5px;text-wrap:pretty}
-.by{font-size:14px;color:var(--ink-2)}
-.by em{font-style:normal;color:var(--ink);font-weight:600;border-bottom:1px solid var(--accent-2);padding-bottom:1px}
-.sub{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:7px}
-.chip{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);padding:3px 7px;color:var(--ink-2)}
-.chip.dash{border-style:dashed;color:var(--accent);border-color:var(--accent-2)}
-.flag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--flag-wash);color:var(--flag);padding:3px 7px}
-.eq{color:var(--accent);font-size:.72em;line-height:0;vertical-align:super;padding-left:1px}
-.dim-note{color:var(--ink-3);font-size:14px}
-.result{font-size:14.5px;color:var(--ink-2);margin-top:7px;padding-left:11px;border-left:2px solid var(--rule);max-width:62ch}
-.foot-note{font-size:13.5px;color:var(--ink-3);margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-2);max-width:60ch}
+.pub .venue{font-size:15px;font-weight:650;color:var(--ink);padding-top:1px}
+.pub.dim .venue{font-weight:500;color:var(--ink-2)}
+.pub h3{font-size:17px;font-weight:600;line-height:1.45;margin-bottom:4px}
+.pub.dim h3{font-size:16px;font-weight:500}
+.by{font-size:15px;color:var(--ink-2)}
+.by em{font-style:normal;font-weight:600;color:var(--ink)}
+.res{font-size:15px;color:var(--ink-2);margin-top:6px}
+.pub.focus{background:var(--bg-2);box-shadow:0 0 0 10px var(--bg-2);border-radius:2px}
+.foot-note{font-size:13.5px;color:var(--ink-3);margin-top:16px}
 
-/* ---------- work ---------- */
-.work{display:flex;flex-direction:column}
-.job{padding:20px 0;border-top:1px solid var(--rule-2);display:flex;flex-direction:column;gap:8px}
-.job:first-child{border-top:0;padding-top:0}
-.job-h{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}
-.job-h h3{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;letter-spacing:-.008em;margin:0}
-.job-h span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.job p{font-size:15.5px;color:var(--ink-2);max-width:64ch}
-.stack{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px}
-.stack span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-3)}
+.work{display:grid;gap:16px}
+.card{border:1px solid var(--rule);border-radius:12px;padding:20px 22px}
+.card-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card-h h3{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.card-h .when{margin-left:auto;font-size:14.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.card p{color:var(--ink-2);margin-top:8px;font-size:16.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13.5px;color:var(--ink-2);background:var(--bg-2);border-radius:6px;padding:2px 8px}
+.card.focus{border-color:var(--ink-3)}
 
-/* ---------- news ---------- */
-.news{display:flex;flex-direction:column}
-.new{display:grid;grid-template-columns:96px 1fr;gap:22px;padding:13px 0;border-top:1px solid var(--rule-2)}
-.new:first-child{border-top:0;padding-top:0}
-.new time{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);padding-top:4px;font-variant-numeric:tabular-nums}
-.new p{font-size:15.5px;color:var(--ink-2)}
-.new p b{color:var(--ink);font-weight:600}
+.jobs{display:grid;gap:26px}
+.job .card-h h3{font-size:18px}
+.job p{color:var(--ink-2);margin-top:6px;font-size:16.5px}
 
-/* ---------- about ---------- */
-.kv{display:grid;grid-template-columns:96px 1fr;gap:12px 22px;margin:0;font-size:15px}
-.kv dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:4px}
-.kv dd{margin:0;color:var(--ink-2)}
+.news{display:grid;gap:10px}
+.new{display:grid;grid-template-columns:84px 1fr;gap:14px;font-size:16.5px}
+.new time{font-size:15px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:1px}
+.new p{color:var(--ink-2)}
+.new b{color:var(--ink);font-weight:600}
+
+.kv{display:grid;grid-template-columns:150px 1fr;gap:22px 24px;margin:0}
+.kv dt{font-size:15px;font-weight:650;color:var(--ink);padding-top:2px}
+.kv dd{margin:0;color:var(--ink-2);font-size:16px}
+.kv dd ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.kv dd .sub{display:block;font-size:14.5px;color:var(--ink-3)}
 .kv dd b{color:var(--ink);font-weight:600}
 
-footer{border-top:1px solid var(--rule);background:var(--ground-2)}
-.foot-in{max-width:1120px;margin:0 auto;padding:26px 34px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+footer{border-top:1px solid var(--rule);background:var(--bg-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font-size:14px;color:var(--ink-3)}
 
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important;animation:none!important}
-  h1 span,.kicker,.hero-right,.lede{opacity:1;transform:none}
-  .sec-b{opacity:1;transform:none}
-  .sec-h .rule{transform:scaleX(1)}
-  .die .blk-g,.die .die-edge,.die .route{opacity:1}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .bar nav{display:none}
+  .stage .grid{grid-template-columns:1fr;min-height:0}
+  .stage h1{font-size:42px}
+  .viz canvas{height:340px}
+  .viz.no3d::after{padding:60px 0}
+  .areas{flex-direction:column}
+  .sec{grid-template-columns:1fr;gap:18px;padding:48px 0}
+  .pub{grid-template-columns:1fr;gap:2px}
+  .kv{grid-template-columns:1fr;gap:4px 0}
+  .kv dd{margin-bottom:14px}
+  .new{grid-template-columns:72px 1fr}
+  footer .wrap{flex-direction:column}
 }
-@media (max-width:920px){
-  .bar-in,.hero-in,.sheet,.foot-in{padding-left:20px;padding-right:20px}
-  .nav{gap:13px}.nav a{font-size:10px;letter-spacing:.06em}
-  .hero-in{padding-top:44px;padding-bottom:38px;gap:26px}
-  .hero-top{grid-template-columns:1fr;gap:26px;align-items:start}
-  .sec{grid-template-columns:1fr;gap:22px;padding:40px 0}
-  .sec-h{position:static}
-  .pub,.new{grid-template-columns:1fr;gap:6px}
-  .tag,.new time{padding-top:0}
-}
-@media (max-width:620px){.nav{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bar">
-  <div class="bar-in">
-    <a class="brand" href="#top">Jinhyeong&nbsp;Park <i>SKKU</i></a>
-    <div class="bar-right">
-      <nav class="nav" id="nav">
-        <a href="#research">Research</a>
-        <a href="#pubs">Publications</a>
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#news">News</a>
-        <a href="#about">About</a>
-      </nav>
-      <button class="tgl" id="tgl" type="button" aria-label="Switch colour theme">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
+
+<div class="bar"><div class="wrap">
+  <a class="name" href="#top">Jinhyeong Park</a>
+  <nav aria-label="Sections"><a href="#publications">Publications</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#news">News</a><a href="#about">About</a></nav>
+</div></div>
+
+<header class="stage" id="top">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Computer architecture · Privacy-preserving machine learning</p>
+      <h1>Making expensive computation <span>affordable.</span></h1>
+      <p class="who">Jinhyeong Park</p>
+      <p class="lede">Integrated M.S.–Ph.D. student at Sungkyunkwan University, Intelligent Digital Systems Lab, advised by Prof. Jeongwoo Park. I run Transformer inference entirely on encrypted data and work on the hardware that makes it affordable. Before graduate school I spent over two years as a backend engineer.</p>
+      <div class="links"><a class="primary" href="mailto:irudajin@skku.edu">Email</a><a href="https://github.com/three-black-beans">GitHub</a><a href="https://www.linkedin.com/in/jinhyeong-park-3819383b0/">LinkedIn</a></div>
     </div>
+    <div class="viz"><canvas id="pkg" role="img" aria-label="3D chip package: a compute die on an interposer with four HBM stacks"></canvas><p class="hint">Drag to rotate · hover a part</p></div>
   </div>
-</div>
-
-<header class="hero" id="top">
-  <div class="hero-in">
-    <div class="hero-top">
-      <div>
-        <h1><span>Making expensive</span><span>computation</span><span>affordable.</span></h1>
-        <div class="kicker">HOMOMORPHIC ENCRYPTION · COMPUTER ARCHITECTURE · MEMORY SYSTEMS</div>
-      </div>
-      <div class="hero-right">
-        <div>Integrated M.S.–Ph.D. student</div>
-        <div><strong>Semiconductor Systems Engineering</strong></div>
-        <div>Sungkyunkwan University</div>
-        <div style="margin-top:10px"><strong>Intelligent Digital Systems Lab</strong></div>
-        <div>Advised by Prof. Jeongwoo Park</div>
-        <div class="hero-links">
-          <a href="mailto:irudajin@skku.edu">Email</a>
-          <a href="https://github.com/three-black-beans" rel="me">GitHub</a>
-          <a href="https://www.linkedin.com/in/jinhyeong-park-3819383b0/" rel="me">LinkedIn</a>
-          <!-- Add back once they exist:
-          <a href="https://scholar.google.com/citations?user=XXXX">Scholar</a>
-          <a href="cv.pdf">CV</a>
-          -->
-
-        </div>
-      </div>
+  <div class="wrap">
+    <div class="areas" aria-label="Research areas">
+      <button class="area" type="button" data-area="fhe"><span class="dot"></span><h3>Encrypted AI inference</h3><span class="badge">ICLR 2027</span><p>Transformer inference that runs entirely on encrypted data (CKKS) on GPUs.</p></button>
+      <button class="area" type="button" data-area="noc"><span class="dot"></span><h3>Memory interconnect</h3><span class="badge">ASP-DAC 2026</span><p>From the HBM interface to the on-chip network: the path that brings HBM bandwidth into the chip.</p></button>
+      <button class="area" type="button" data-area="chip"><span class="dot"></span><h3>Chip design</h3><span class="badge">Tapeout 2025</span><p>Back-end design of a 28 nm FD-SOI test chip, from RTL hand-off to tapeout.</p></button>
     </div>
-    <p class="lede">I work on computer architecture for privacy-preserving machine learning — currently, running <b>Transformer inference entirely on encrypted data</b>, where the honest implementation costs orders of magnitude more than anyone can afford.</p>
   </div>
 </header>
 
-<div class="sheet">
+<main class="wrap">
 
-  <section class="sec" id="research">
-    <div class="sec-h">
-      <h2>Research</h2>
-      <div class="rule"></div>
-      <p>Click a block<br>to filter the page</p>
-    </div>
-    <div class="sec-b">
-      <p class="muted">Before encryption I worked on network-on-chip architectures for high-bandwidth memory interfaces, and took a 28&nbsp;nm FD-SOI test chip through back-end design to tapeout. The through-line is the same either way — a memory bottleneck that has to be solved in the architecture rather than routed around.</p>
+<section class="sec" id="publications">
+  <div class="sec-h"><h2>Publications</h2><p>Reverse chronological</p></div>
+  <div class="sec-b">
+    <article class="pub" data-area="fhe"><div class="venue">ICLR 2027</div><div><h3>OBELISK: Co-designing Post-Packing Execution for Efficient Transformer Inference under Fully Homomorphic Encryption</h3><p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park‡</p></div></article>
+    <article class="pub" data-area="noc"><div class="venue">ASP-DAC 2026</div><div><h3>H²NoC: A Hybrid NoC Architecture for FPGAs with Hardened Interconnects</h3><p class="by"><em>Jinhyeong Park</em>†, Younggil Jeong†, Jeongwoo Park‡</p><p class="res">First design to drive all 32 HBM2E channels on a multi-die FPGA: 391 GB/s peak, 2.19× the bandwidth per LUT of prior work.</p></div></article>
+    <article class="pub dim" data-area="noc"><div class="venue">IEIE 2024</div><div><h3>Design and Implementation of a 32-Channel NoC with Single/Multi-Flit Support for Enhancing HBM Memory Performance</h3><p class="by"><em>Jin-Hyeong Park</em>†, Young-Gil Jeong†, Jeongwoo Park‡</p></div></article>
+    <article class="pub dim" data-area="noc"><div class="venue">ISOCC 2024</div><div><h3>MHC: Multi-flit HBM Crossbar with Enhancing Performance and Resource Utilization</h3><p class="by">Jaehun Jung†, <em>Jin-Hyeong Park</em>†, Young-Gil Jeong†, Jeongwoo Park‡</p></div></article>
+    <p class="foot-note">† Equal contribution · ‡ Corresponding author</p>
+  </div>
+</section>
 
-      <div class="die" id="die">
-        <svg viewBox="0 0 640 300" role="group" aria-label="Interactive floorplan of research areas. Select a block to filter publications and work.">
-          <defs>
-            <pattern id="padH" width="18" height="4" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="7" height="3" class="pad"/></pattern>
-            <pattern id="padV" width="4" height="18" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="3" height="7" class="pad"/></pattern>
-            <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M7 0 L0 0 L0 7" class="mesh"/></pattern>
-            <pattern id="meshOn" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M7 0 L0 0 L0 7" class="mesh on"/></pattern>
-          </defs>
+<section class="sec" id="work">
+  <div class="sec-h"><h2>Selected work</h2><p>Systems built, not only papers</p></div>
+  <div class="sec-b work">
+    <article class="card" data-area="fhe">
+      <div class="card-h"><span class="dot fhe"></span><h3>Non-interactive secure Transformer inference</h3><span class="when">2025 –</span></div>
+      <p>The server runs the whole model on encrypted data and answers in a single round trip, with no client in the loop mid-inference. That is what separates this line of work from interactive MPC protocols. My part targets the two costs that keep it impractical: bootstrapping depth and ciphertext memory.</p>
+      <div class="tags"><span>CKKS</span><span>CUDA</span><span>Phantom</span><span>BERT / GLUE</span></div>
+    </article>
+    <article class="card" data-area="noc">
+      <div class="card-h"><span class="dot noc"></span><h3>HBM-to-chip interconnect</h3><span class="when">2024 – 2025</span></div>
+      <p>On an FPGA, usable HBM bandwidth is limited less by the memory than by the path from the HBM interface to the on-chip network that feeds the logic. Three papers on that path, ending with a hybrid network that borrows the device's hardened interconnect to drive all 32 HBM2E channels at once.</p>
+      <div class="tags"><span>Verilog</span><span>Vivado</span><span>HBM2E</span><span>Alveo U280</span></div>
+    </article>
+    <article class="card" data-area="chip">
+      <div class="card-h"><span class="dot chip"></span><h3>28 nm FD-SOI test chip</h3><span class="when">2025</span></div>
+      <p>Back-end physical design for a multi-project-wafer SoC, carried from RTL hand-off to signoff and taped out in September 2025, ten weeks from the start of the flow.</p>
+      <div class="tags"><span>Place &amp; route</span><span>LVS / DRC</span><span>Pad ring</span><span>Calibre</span></div>
+    </article>
+    <article class="card">
+      <div class="card-h"><h3>Research cluster &amp; EDA infrastructure</h3><span class="when">Ongoing</span></div>
+      <p>Sole administrator of the lab's eight-node compute and FPGA cluster: InfiniBand and NFS/NIS operation, an AMD Alveo V80 brought up from JTAG flash to a ready device, and EDA license administration for the group.</p>
+      <div class="tags"><span>Linux</span><span>InfiniBand</span><span>Docker</span><span>Synopsys / Siemens</span></div>
+    </article>
+  </div>
+</section>
 
-          <g aria-hidden="true">
-            <rect x="30" y="11" width="580" height="3" fill="url(#padH)"/>
-            <rect x="30" y="286" width="580" height="3" fill="url(#padH)"/>
-            <rect x="11" y="30" width="3" height="240" fill="url(#padV)"/>
-            <rect x="626" y="30" width="3" height="240" fill="url(#padV)"/>
-          </g>
-          <path class="die-edge" d="M24 24 H616 V276 H40 L24 260 Z"/>
-          <path class="notch" d="M24 260 L40 276"/>
+<section class="sec" id="experience">
+  <div class="sec-h"><h2>Experience</h2><p>Industry before graduate school</p></div>
+  <div class="sec-b jobs">
+    <article class="job">
+      <div class="card-h"><h3>Intelligent Digital Systems Lab, SKKU</h3><span class="when">Dec 2023 – present</span></div>
+      <p>Undergraduate researcher, then integrated M.S.–Ph.D. student. Started on an NPU project targeting the Alveo U280, responsible for the interconnect between HBM and the on-chip SRAM banks, the work that led to H²NoC.</p>
+      <div class="tags"><span>Verilog</span><span>Vivado</span><span>Alveo U280</span><span>HBM2E</span></div>
+    </article>
+    <article class="job">
+      <div class="card-h"><h3>Cocone M · Backend engineer</h3><span class="when">Mar – Dec 2023</span></div>
+      <p>Server-side development for a live consumer service.</p>
+      <div class="tags"><span>Java</span><span>Spring</span><span>MySQL</span><span>Redis</span></div>
+    </article>
+    <article class="job">
+      <div class="card-h"><h3>Transverse · Backend engineer</h3><span class="when">Aug 2021 – Feb 2023</span></div>
+      <p>Eighteen months building and operating production backend services before returning to finish the degree. Most of what I know about systems that have to stay up, I learned here.</p>
+      <div class="tags"><span>Python</span><span>Django</span><span>gRPC</span><span>Kubernetes</span><span>AWS / GCP</span></div>
+    </article>
+  </div>
+</section>
 
-          <path class="route" id="rt1" d="M292 96 H312"/>
-          <path class="route" id="rt2" d="M452 96 H472"/>
-          <path class="route" id="rt3" d="M292 212 H312"/>
-          <path class="route" id="rt4" d="M160 150 V174"/>
-          <path class="route" id="rt5" d="M382 150 V174"/>
-          <path class="route" id="rt6" d="M534 150 V162 H504 V174"/>
-          <g class="via"><circle cx="534" cy="162" r="2.2"/><circle cx="504" cy="162" r="2.2"/></g>
+<section class="sec" id="news">
+  <div class="sec-h"><h2>News</h2></div>
+  <div class="sec-b news">
+    <div class="new"><time datetime="2026-12">2026-12</time><p><b>OBELISK</b> accepted to <b>ICLR 2027</b>.</p></div>
+    <div class="new"><time datetime="2026-02">2026-02</time><p>Attended <b>ISSCC 2026</b> in San Francisco.</p></div>
+    <div class="new"><time datetime="2026-01">2026-01</time><p>Presented <b>H²NoC</b> at ASP-DAC 2026.</p></div>
+    <div class="new"><time datetime="2025-09">2025-09</time><p>Our <b>28 nm FD-SOI test chip</b> taped out. Started the integrated M.S.–Ph.D. program at SKKU.</p></div>
+    <div class="new"><time datetime="2024-11">2024-11</time><p>Presented our 32-channel NoC work at the IEIE Autumn Conference.</p></div>
+    <div class="new"><time datetime="2024-08">2024-08</time><p>Presented MHC at ISOCC 2024 in Sapporo.</p></div>
+  </div>
+</section>
 
-          <g class="blk-g act" data-area="fhe" tabindex="0" role="button" aria-pressed="false" aria-label="FHE inference engine, active since 2025">
-            <rect class="blk" x="44" y="42" width="248" height="108"/>
-            <rect class="fillOn" x="45" y="43" width="246" height="106"/>
-            <rect class="pulse" x="50" y="48" width="236" height="96"/>
-            <text class="lbl" x="60" y="70">FHE INFERENCE ENGINE</text>
-            <text class="sub2" x="60" y="86">CKKS · PACKING · BOOTSTRAPPING</text>
-            <text class="yr" x="60" y="134">2025 —</text>
-            <rect class="port" x="288" y="92" width="8" height="8"/>
-            <rect class="port" x="156" y="146" width="8" height="8"/>
-          </g>
+<section class="sec" id="about">
+  <div class="sec-h"><h2>About</h2></div>
+  <div class="sec-b">
+    <dl class="kv">
+      <dt>Education</dt>
+      <dd><ul>
+        <li><b>Integrated M.S.–Ph.D.</b>, Semiconductor Systems Engineering, Sungkyunkwan University <span class="sub">2025 – present</span></li>
+        <li><b>B.S.</b>, Electronic &amp; Electrical Engineering (advanced track) and Biomechatronics, Sungkyunkwan University <span class="sub">2018 – 2025 · studies interrupted 2021–2023 for full-time engineering work</span></li>
+      </ul></dd>
+      <dt>Awards</dt>
+      <dd><ul>
+        <li><b>Excellence Award</b>, SKKU AI Semiconductor Design Contest, 2023 <span class="sub">A GEMM-convolution CNN accelerator co-processor on a Zybo Z7-20</span></li>
+        <li><b>Finalist</b>, National AI Semiconductor Design Contest (Ministry of Science and ICT), 2022</li>
+      </ul></dd>
+      <dt>Teaching</dt>
+      <dd><ul>
+        <li><b>Logic Circuit Design Lab (ICE2005)</b>, teaching assistant, Spring 2025 and Spring 2026 <span class="sub">Designed and ran the term project, in which students build a systolic array and bring it up on an FPGA</span></li>
+        <li><b>Probability and Random Processes</b>, teaching assistant, Fall 2025</li>
+        <li><b>Digital Systems</b>, teaching assistant, Fall 2025</li>
+      </ul></dd>
+      <dt>Training</dt>
+      <dd><ul>
+        <li>Cell-Based Chip Design, Front-End · KAIST IDEC, 2024</li>
+        <li>Understanding DRAM Behavior III · SK hynix, 2023</li>
+      </ul></dd>
+      <dt>Tools</dt>
+      <dd><ul>
+        <li><b>RTL &amp; verification</b> · Verilog, VCS, Verdi, ModelSim, Verilator</li>
+        <li><b>ASIC flow</b> · Design Compiler, PrimeTime, Formality, Calibre, Cadence Virtuoso</li>
+        <li><b>FPGA</b> · Vivado, Vitis, Quartus, Alveo U280 / V80, Nexys A7</li>
+        <li><b>Encryption &amp; ML</b> · CKKS (Phantom, Cheddar), PyTorch, CUDA</li>
+        <li><b>Systems</b> · Linux, InfiniBand, NFS/NIS, Docker, Kubernetes</li>
+      </ul></dd>
+      <dt>Service</dt>
+      <dd>Lab journal club, five talks since 2025, most recently on linear attention</dd>
+      <dt>Contact</dt>
+      <dd><a href="mailto:irudajin@skku.edu">irudajin@skku.edu</a> · Suwon, Republic of Korea</dd>
+    </dl>
+  </div>
+</section>
 
-          <g class="blk-g act" data-area="mem" tabindex="0" role="button" aria-pressed="false" aria-label="Ciphertext memory system, active since 2026">
-            <rect class="blk" x="44" y="174" width="248" height="84"/>
-            <rect class="fillOn" x="45" y="175" width="246" height="82"/>
-            <rect class="pulse" x="50" y="180" width="236" height="72"/>
-            <text class="lbl" x="60" y="202">CIPHERTEXT MEMORY SYSTEM</text>
-            <text class="sub2" x="60" y="218">GPU–HOST PAGING · KV CACHE</text>
-            <text class="yr" x="60" y="244">2026 —</text>
-            <rect class="port" x="288" y="208" width="8" height="8"/>
-            <rect class="port" x="156" y="170" width="8" height="8"/>
-          </g>
+</main>
 
-          <g class="blk-g" data-area="noc" tabindex="0" role="button" aria-pressed="false" aria-label="Network-on-chip, 2024 to 2025">
-            <rect class="blk" x="312" y="42" width="140" height="108"/>
-            <rect class="fillOff" x="313" y="43" width="138" height="106"/>
-            <text class="lbl" x="328" y="70">NETWORK-ON-CHIP</text>
-            <text class="sub2" x="328" y="86">HYBRID · HARDENED</text>
-            <text class="yr" x="328" y="134">2024 – 2025</text>
-            <rect class="port" x="308" y="92" width="8" height="8"/>
-            <rect class="port" x="448" y="92" width="8" height="8"/>
-            <rect class="port" x="378" y="146" width="8" height="8"/>
-          </g>
+<footer><div class="wrap"><span>Jinhyeong Park · irudajin@skku.edu</span><span>Updated December 2026</span></div></footer>
 
-          <g class="blk-g" data-area="hbm" tabindex="0" role="button" aria-pressed="false" aria-label="HBM interface, 2024">
-            <rect class="blk" x="472" y="42" width="124" height="108"/>
-            <rect class="fillOff" x="473" y="43" width="122" height="106"/>
-            <text class="lbl" x="488" y="70">HBM I/F</text>
-            <text class="sub2" x="488" y="86">32-CH CROSSBAR</text>
-            <text class="yr" x="488" y="134">2024</text>
-            <rect class="port" x="468" y="92" width="8" height="8"/>
-            <rect class="port" x="530" y="146" width="8" height="8"/>
-          </g>
-
-          <g class="blk-g" data-area="pd" tabindex="0" role="button" aria-pressed="false" aria-label="Physical design, taped out September 2025">
-            <rect class="blk" x="312" y="174" width="284" height="84"/>
-            <rect class="fillOff" x="313" y="175" width="282" height="82"/>
-            <text class="lbl" x="328" y="202">PHYSICAL DESIGN</text>
-            <text class="sub2" x="328" y="218">28 NM FD-SOI · TAPEOUT SEP 2025</text>
-            <rect class="port" x="308" y="208" width="8" height="8"/>
-            <rect class="port" x="378" y="170" width="8" height="8"/>
-            <rect class="port" x="500" y="170" width="8" height="8"/>
-          </g>
-
-          <g id="flits" aria-hidden="true"></g>
-        </svg>
-        <div class="die-foot">
-          <div class="legend"><span><i class="on"></i>Active</span><span><i></i>Past work</span><span id="cap">Click a block to filter</span></div>
-          <button class="clear" id="clear" type="button">Clear filter</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="pubs">
-    <div class="sec-h">
-      <h2>Publications</h2>
-      <div class="rule"></div>
-      <p>Reverse<br>chronological</p>
-    </div>
-    <div class="sec-b">
-      <div class="pubs">
-
-        <article class="pub f" data-area="fhe mem">
-          <div class="tag">ICLR'27</div>
-          <div>
-            <h3>OBELISK: Co-designing Post-Packing Execution for Efficient Transformer Inference under Fully Homomorphic Encryption</h3>
-            <p class="by"><em>Jinhyeong Park</em>, Younggil Jeong, Jeongwoo Park<sup class="eq">‡</sup></p>
-            <div class="sub"><span class="chip">2027</span></div>
-          </div>
-        </article>
-
-        <article class="pub f" data-area="noc hbm">
-          <div class="tag">ASP-DAC'26</div>
-          <div>
-            <h3>H²NoC: A Hybrid NoC Architecture for FPGAs with Hardened Interconnects</h3>
-            <p class="by"><em>Jinhyeong Park</em><sup class="eq">†</sup>, Younggil Jeong<sup class="eq">†</sup>, Jeongwoo Park<sup class="eq">‡</sup></p>
-            <p class="result">First design to drive all 32 HBM2E channels on a multi-die FPGA — 391&nbsp;GB/s peak, 2.19× the bandwidth-per-LUT of prior work.</p>
-            <div class="sub"><span class="chip">Oral</span><span class="chip">Jan 2026</span></div>
-          </div>
-        </article>
-
-        <article class="pub f" data-area="noc hbm">
-          <div class="tag dim">IEIE'24</div>
-          <div>
-            <h3>Design and Implementation of a 32-Channel NoC with Single/Multi-Flit Support for Enhancing HBM Memory Performance</h3>
-            <p class="by"><em>Jin-Hyeong Park</em><sup class="eq">&dagger;</sup>, Young-Gil Jeong<sup class="eq">&dagger;</sup>, Jeongwoo Park<sup class="eq">&Dagger;</sup></p>
-            <div class="sub"><span class="chip">Oral</span><span class="chip">IEIE Autumn Conference · Nov 2024</span></div>
-          </div>
-        </article>
-
-        <article class="pub f" data-area="hbm noc">
-          <div class="tag">ISOCC'24</div>
-          <div>
-            <h3>MHC: Multi-flit HBM Crossbar with Enhancing Performance and Resource Utilization</h3>
-            <p class="by">Jaehun Jung<sup class="eq">†</sup>, <em>Jin-Hyeong Park</em><sup class="eq">†</sup>, Young-Gil Jeong<sup class="eq">†</sup>, Jeongwoo Park<sup class="eq">‡</sup></p>
-            <p class="result">A butterfly-fat-tree crossbar with multi-flit packets on an Alveo U280 — 96.9&nbsp;GB/s peak, 96.2% fewer flip-flops than the prior interconnect.</p>
-            <div class="sub"><span class="chip">Oral · DCAS2 · Sapporo</span><span class="chip">Aug 2024</span></div>
-          </div>
-        </article>
-
-      </div>
-      <p class="foot-note"><sup class="eq">†</sup> Equal contribution &nbsp;·&nbsp; <sup class="eq">‡</sup> Corresponding author</p>
-    </div>
-  </section>
-
-  <section class="sec" id="work">
-    <div class="sec-h">
-      <h2>Selected work</h2>
-      <div class="rule"></div>
-      <p>Systems built,<br>not only papers</p>
-    </div>
-    <div class="sec-b">
-      <div class="work">
-
-        <article class="job f" data-area="fhe mem">
-          <div class="job-h"><h3>Non-interactive secure Transformer inference</h3><span>2025 —</span></div>
-          <p>The server runs the whole model on encrypted data and answers in a single round trip — no client in the loop mid-inference, which is what separates this line of work from interactive MPC protocols. My part targets the two costs that keep it impractical: bootstrapping depth and ciphertext memory.</p>
-          <div class="stack"><span>CKKS</span><span>CUDA</span><span>Phantom</span><span>BERT / GLUE</span></div>
-        </article>
-
-        <article class="job f" data-area="noc hbm">
-          <div class="job-h"><h3>Interconnect in front of HBM</h3><span>2024 — 2025</span></div>
-          <p>On an FPGA, what limits usable HBM bandwidth is not the memory but the crossbar sitting in front of it. Three papers on that interface: multi-flit packets over a butterfly-fat-tree, a 32-channel design supporting both single and multi-flit traffic, and finally a hybrid network that borrows the device's hardened interconnect to drive all 32 channels at once.</p>
-          <div class="stack"><span>Verilog</span><span>Vivado</span><span>HBM2E</span><span>Alveo U280</span></div>
-        </article>
-
-        <article class="job f" data-area="pd">
-          <div class="job-h"><h3>28&nbsp;nm FD-SOI test chip</h3><span>2025</span></div>
-          <p>Back-end physical design for a multi-project-wafer SoC, carried from RTL hand-off to signoff and taped out in September 2025 — ten weeks from the start of the flow.</p>
-          <div class="stack"><span>Place &amp; route</span><span>LVS / DRC</span><span>Pad ring</span><span>Calibre</span></div>
-        </article>
-
-        <article class="job f" data-area="mem pd">
-          <div class="job-h"><h3>Research cluster &amp; EDA infrastructure</h3><span>Ongoing</span></div>
-          <p>Sole administrator of the lab's eight-node compute and FPGA cluster: InfiniBand and NFS/NIS operation, an AMD Alveo V80 brought up from JTAG flash to a ready device, and EDA license administration for the group.</p>
-          <div class="stack"><span>Linux</span><span>InfiniBand</span><span>Docker</span><span>Synopsys / Siemens</span></div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="experience">
-    <div class="sec-h">
-      <h2>Experience</h2>
-      <div class="rule"></div>
-      <p>Industry before<br>graduate school</p>
-    </div>
-    <div class="sec-b">
-      <div class="work">
-        <article class="job">
-          <div class="job-h"><h3>Intelligent Digital Systems Lab, SKKU</h3><span>Dec 2023 — present</span></div>
-          <p>Undergraduate researcher, then integrated M.S.&ndash;Ph.D. student. Started on an NPU project targeting the Alveo U280, responsible for the network-on-chip between HBM and the on-chip SRAM banks — the work that became MHC and later H&sup2;NoC.</p>
-          <div class="stack"><span>Verilog</span><span>Vivado</span><span>Alveo U280</span><span>HBM2E</span></div>
-        </article>
-
-        <article class="job">
-          <div class="job-h"><h3>Cocone M — Backend Engineer</h3><span>Mar — Dec 2023</span></div>
-          <p>Server-side development for a live consumer service.</p>
-          <div class="stack"><span>Java</span><span>Spring</span><span>MySQL</span><span>Redis</span></div>
-        </article>
-
-        <article class="job">
-          <div class="job-h"><h3>Transverse — Backend Engineer</h3><span>Aug 2021 — Feb 2023</span></div>
-          <p>Eighteen months building and operating production backend services before returning to finish the degree. Most of what I know about systems that have to stay up, I learned here.</p>
-          <div class="stack"><span>Python</span><span>Django</span><span>gRPC</span><span>Kubernetes</span><span>AWS / GCP</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="news">
-    <div class="sec-h"><h2>News</h2><div class="rule"></div></div>
-    <div class="sec-b">
-      <div class="news">
-        <div class="new"><time datetime="2026-12">2026-12</time><p><b>OBELISK</b> accepted to <b>ICLR 2027</b>.</p></div>
-        <div class="new"><time datetime="2026-02">2026-02</time><p>Attended <b>ISSCC 2026</b> in San Francisco.</p></div>
-        <div class="new"><time datetime="2026-01">2026-01</time><p>Presented <b>H²NoC</b> at ASP-DAC 2026.</p></div>
-        <div class="new"><time datetime="2025-09">2025-09</time><p>Our <b>28 nm FD-SOI test chip taped out</b>. Started the integrated M.S.–Ph.D. program at SKKU.</p></div>
-        <div class="new"><time datetime="2024-11">2024-11</time><p>Presented our <b>32-channel NoC</b> work at the IEIE Autumn Conference.</p></div>
-        <div class="new"><time datetime="2024-08">2024-08</time><p>Presented <b>MHC</b> at ISOCC 2024 in Sapporo.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="about">
-    <div class="sec-h"><h2>About</h2><div class="rule"></div></div>
-    <div class="sec-b">
-      <dl class="kv">
-        <dt>Education</dt>
-        <dd><b>Integrated M.S.–Ph.D.</b>, Semiconductor Systems Engineering, Sungkyunkwan University — 2025 to present<br>
-            <b>B.S.</b>, Electronic &amp; Electrical Engineering (advanced track) and Biomechatronics, Sungkyunkwan University — 2018 to 2025<br>
-            <span class="dim-note">Studies interrupted 2021–2023 for full-time engineering work.</span></dd>
-        <dt>Awards</dt>
-        <dd><b>Excellence Award</b>, SKKU AI Semiconductor Design Contest, 2023 — a GEMM-convolution CNN accelerator co-processor on a Zybo Z7-20<br>
-            <b>Finalist</b>, National AI Semiconductor Design Contest (Ministry of Science and ICT), 2022</dd>
-        <dt>Teaching</dt>
-        <dd><b>Logic Circuit Design Lab</b> (ICE2005) — teaching assistant, Spring 2025 and Spring 2026. Designed and ran the term project, in which students build a systolic array and bring it up on an FPGA.<br>
-            <b>Probability and Random Processes</b> — teaching assistant, Fall 2025<br>
-            <b>Digital Systems</b> — teaching assistant, Fall 2025</dd>
-        <dt>Training</dt>
-        <dd>Cell-Based Chip Design, Front-End — KAIST IDEC, 2024<br>
-            Understanding DRAM Behavior III — SK hynix, 2023</dd>
-        <dt>Tools</dt>
-        <dd><b>RTL &amp; verification</b> — Verilog, VCS, Verdi, ModelSim, Verilator<br>
-            <b>ASIC flow</b> — Design Compiler, PrimeTime, Formality, Calibre, Cadence Virtuoso<br>
-            <b>FPGA</b> — Vivado, Vitis, Quartus, Alveo U280 / V80, Nexys A7<br>
-            <b>Encryption &amp; ML</b> — CKKS (Phantom, Cheddar), PyTorch, CUDA<br>
-            <b>Systems</b> — Linux, InfiniBand, NFS/NIS, Docker, Kubernetes</dd>
-        <dt>Service</dt>
-        <dd>Lab journal club, five talks since 2025 — most recently on linear attention</dd>
-        <dt>Contact</dt>
-        <dd>irudajin@skku.edu · Suwon, Republic of Korea</dd>
-      </dl>
-    </div>
-  </section>
-
-</div>
-
-<footer><div class="foot-in"><span>Jinhyeong Park · irudajin@skku.edu</span><span>Updated December 2026</span></div></footer>
-
-<script>
-(function(){
-  "use strict";
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---- theme toggle ---- */
-  var root = document.documentElement, tgl = document.getElementById("tgl");
-  try{ var saved = localStorage.getItem("theme"); if(saved) root.setAttribute("data-theme", saved); }catch(e){}
-  function current(){
-    var set = root.getAttribute("data-theme");
-    if(set === "light" || set === "dark") return set;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  }
-  tgl.addEventListener("click", function(){
-    var next = current() === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    try{ localStorage.setItem("theme", next); }catch(e){}
+<script type="module">
+const cards = [...document.querySelectorAll('.area')];
+const viz = document.querySelector('.viz');
+let api = null;
+const mark = a => cards.forEach(c => c.classList.toggle('on', c.dataset.area === a));
+const focusArea = a => {
+  document.querySelectorAll('.pub, .card').forEach(el => el.classList.toggle('focus', !!a && el.dataset.area === a));
+  const first = document.querySelector('.pub[data-area="' + a + '"]');
+  if (first) first.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+};
+cards.forEach(c => {
+  const a = c.dataset.area;
+  c.addEventListener('mouseenter', () => { mark(a); if (api) api.highlight(a); });
+  c.addEventListener('mouseleave', () => { mark(null); if (api) api.highlight(null); });
+  c.addEventListener('focus', () => { mark(a); if (api) api.highlight(a); });
+  c.addEventListener('blur', () => { mark(null); if (api) api.highlight(null); });
+  c.addEventListener('click', () => focusArea(a));
+});
+import('./pkg3d.js').then(m => {
+  api = m.mountPackage(document.getElementById('pkg'), {
+    onHover: mark, onClick: focusArea, onFail: () => viz.classList.add('no3d'),
+    theme: {
+      substrate: 0x2a3442, substrateTop: 0x323d4c, interposer: 0x6a7584, die: 0x0f1520,
+      tile: 0x1d2532, mesh: 0x4a5670, hbmA: 0x9aa3b0, hbmB: 0x7e8896, hbmBase: 0x3b4452,
+      pad: 0xd4b05a, trace: 0x8893a3, shadow: 0,
+      hemiSky: 0xcfe0ff, hemiGround: 0x0b1220, hemi: 0.75, keyI: 2.4, rimI: 1.1, glow: 0.95,
+      accent: { fhe: 0xff8a3d, noc: 0x4aa3ff, chip: 0xb18cff }, packet: 0x6fb3ff,
+    },
   });
-
-  /* ---- section reveal ---- */
-  var secs = Array.prototype.slice.call(document.querySelectorAll(".sec"));
-  if("IntersectionObserver" in window && !reduce){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("seen"); io.unobserve(e.target); } });
-    }, {rootMargin:"0px 0px -12% 0px", threshold:.08});
-    secs.forEach(function(s){ io.observe(s); });
-  } else { secs.forEach(function(s){ s.classList.add("seen"); }); }
-
-  /* ---- scrollspy ---- */
-  var links = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
-  if("IntersectionObserver" in window){
-    var spy = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        var id = e.target.id;
-        links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#"+id); });
-      });
-    }, {rootMargin:"-45% 0px -50% 0px"});
-    secs.forEach(function(s){ spy.observe(s); });
-  }
-
-  /* ---- floorplan: draw-in + flits + filtering ---- */
-  var die = document.getElementById("die");
-  var svg = die.querySelector("svg");
-  var groups = Array.prototype.slice.call(svg.querySelectorAll(".blk-g"));
-  var cap = document.getElementById("cap");
-  var clearBtn = document.getElementById("clear");
-  var items = Array.prototype.slice.call(document.querySelectorAll(".f"));
-  var NAMES = {fhe:"FHE inference engine", mem:"Ciphertext memory system", noc:"Network-on-chip", hbm:"HBM interface", pd:"Physical design"};
-  var active = null;
-
-  if("IntersectionObserver" in window){
-    var lit = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ die.classList.add("lit"); lit.disconnect(); } });
-    }, {threshold:.2});
-    lit.observe(die);
-  } else { die.classList.add("lit"); }
-
-  function apply(){
-    items.forEach(function(el){
-      var areas = (el.getAttribute("data-area")||"").split(/\s+/);
-      el.classList.toggle("off", !!active && areas.indexOf(active) === -1);
-    });
-    groups.forEach(function(g){
-      var on = g.getAttribute("data-area") === active;
-      g.classList.toggle("sel", on);
-      g.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    clearBtn.classList.toggle("show", !!active);
-    cap.textContent = active ? ("Showing " + NAMES[active]) : "Click a block to filter";
-  }
-  function pick(area){ active = (active === area) ? null : area; apply(); }
-
-  groups.forEach(function(g){
-    g.addEventListener("click", function(){ pick(g.getAttribute("data-area")); });
-    g.addEventListener("keydown", function(ev){
-      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); pick(g.getAttribute("data-area")); }
-    });
-  });
-  clearBtn.addEventListener("click", function(){ active = null; apply(); });
-
-  /* flits travelling the interconnect */
-  if(!reduce){
-    var NS = "http://www.w3.org/2000/svg";
-    var host = document.getElementById("flits");
-    var paths = ["rt1","rt2","rt3","rt4","rt5","rt6"].map(function(id){ return document.getElementById(id); });
-    var flits = [];
-    paths.forEach(function(p, i){
-      if(!p || !p.getTotalLength) return;
-      var len = p.getTotalLength();
-      for(var k = 0; k < 2; k++){
-        var r = document.createElementNS(NS, "rect");
-        r.setAttribute("class", "flit");
-        r.setAttribute("width", "4"); r.setAttribute("height", "2");
-        host.appendChild(r);
-        flits.push({el:r, path:p, len:len, t:(k*0.5 + i*0.17) % 1, v:0.0038 + (i%3)*0.0011});
-      }
-    });
-    var running = true;
-    document.addEventListener("visibilitychange", function(){ running = !document.hidden; });
-    (function tick(){
-      if(running){
-        for(var i = 0; i < flits.length; i++){
-          var f = flits[i];
-          f.t += f.v; if(f.t > 1) f.t -= 1;
-          var pt = f.path.getPointAtLength(f.t * f.len);
-          var fade = Math.min(1, Math.sin(f.t * Math.PI) * 2.2);
-          f.el.setAttribute("transform", "translate(" + (pt.x - 2) + "," + (pt.y - 1) + ")");
-          f.el.setAttribute("opacity", fade.toFixed(2));
-        }
-      }
-      requestAnimationFrame(tick);
-    })();
-  }
-})();
+  if (!api) viz.classList.add('no3d');
+}).catch(() => viz.classList.add('no3d'));
 </script>
-
 </body>
 </html>
